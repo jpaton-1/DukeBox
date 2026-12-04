@@ -261,7 +261,6 @@ body.attract .np-piece { animation: breathe 2.4s ease-in-out infinite; }
   perspective: 1100px; perspective-origin: 50% 30%;
 }
 .mech-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(170deg, rgba(255,255,255,.25), transparent 30% 80%, rgba(255,255,255,.08)); }
-.mech-label { position: absolute; right: 10px; bottom: 6px; font-family: "DB Strip", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(40,30,10,.6); }
 
 /* The changer is a real 3D scene drawn on a tilted floor (floor units are pixels at the record's scale).
    Records are 56px across everywhere: standing in the ring, being carried, and lying on the turntable. */
