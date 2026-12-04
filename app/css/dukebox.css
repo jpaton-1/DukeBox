@@ -117,18 +117,19 @@ body.coin-mode .coinbox { display: flex; }
   display: grid; grid-template-columns: 1fr 260px 1fr; grid-template-rows: minmax(0, 1fr); gap: 14px;
   background: linear-gradient(180deg, #eef2f7, #dde4ee);
   box-shadow: inset 0 0 0 2px #59616b, inset 0 10px 30px rgba(0,60,90,.35);
-  perspective: 1600px;
 }
-.half { position: relative; min-width: 0; }
-.half .page { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 16px; }
-.page.enter-next { animation: slideInNext .45s cubic-bezier(.2,.8,.25,1) both; }
-.page.leave-next { animation: slideOutNext .45s cubic-bezier(.5,0,.75,0) both; }
-.page.enter-prev { animation: slideInPrev .45s cubic-bezier(.2,.8,.25,1) both; }
-.page.leave-prev { animation: slideOutPrev .45s cubic-bezier(.5,0,.75,0) both; }
-@keyframes slideOutNext { to { transform: translateX(-60px) rotateY(25deg); opacity: 0; } }
-@keyframes slideInNext { from { transform: translateX(60px) rotateY(-25deg); opacity: 0; } }
-@keyframes slideOutPrev { to { transform: translateX(60px) rotateY(-25deg); opacity: 0; } }
-@keyframes slideInPrev { from { transform: translateX(-60px) rotateY(25deg); opacity: 0; } }
+/* each half of the deck is its own window: on a page change the old page is pushed out one side while the
+   new one slides in from the other, so the two never overlap (no fading, no see-through ghosting) */
+.half { position: relative; min-width: 0; overflow: clip; overflow-clip-margin: 18px; }
+.half .page { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 16px; will-change: transform; }
+.page.enter-next { animation: pushInNext .5s cubic-bezier(.3,.7,.25,1) both; }
+.page.leave-next { animation: pushOutNext .5s cubic-bezier(.3,.7,.25,1) both; }
+.page.enter-prev { animation: pushInPrev .5s cubic-bezier(.3,.7,.25,1) both; }
+.page.leave-prev { animation: pushOutPrev .5s cubic-bezier(.3,.7,.25,1) both; }
+@keyframes pushOutNext { to { transform: translateX(calc(-100% - 40px)); } }
+@keyframes pushInNext { from { transform: translateX(calc(100% + 40px)); } }
+@keyframes pushOutPrev { to { transform: translateX(calc(100% + 40px)); } }
+@keyframes pushInPrev { from { transform: translateX(calc(-100% - 40px)); } }
 
 /* a column = one letter: white rail with the letter on top and numbers beside each strip */
 .col { display: grid; grid-template-rows: 40px repeat(10, 1fr); gap: 4px; min-height: 0; }

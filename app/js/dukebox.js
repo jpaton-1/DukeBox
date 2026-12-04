@@ -268,7 +268,7 @@
     p = (p + pages.length) % pages.length;
     if (p === page) { decorateStrips(); return; }
     dir = dir || (p > page ? "next" : "prev");
-    halves.forEach((h) => { h.classList.add("leave-" + dir); setTimeout(() => h.remove(), 470); });
+    halves.forEach((h) => { h.classList.add("leave-" + dir); setTimeout(() => h.remove(), 520); });
     halves = [buildHalf(p, 0), buildHalf(p, 1)];
     halves.forEach((h) => h.classList.add("enter-" + dir));
     deckLeft.appendChild(halves[0]); deckRight.appendChild(halves[1]);
