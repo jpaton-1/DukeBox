@@ -1,6 +1,6 @@
 # DukeBox
 
-A jukebox web app for the Flentrop at 50 exhibit, modelled on the Wurlitzer 3700 "Americana" (1972–73): navy sparkle cabinet, turquoise ribbed panels, the black selector plate with its light rod and yellow buttons, the slanted glass title deck with pastel strips in chevron columns, and "Record playing" in the centre. A window below the nameplate shows the record changer at work. It's a plain static website: no build step, no database, no server code. The same folder can go on the web for anyone to use, or run on the exhibit MacBook with no internet.
+A jukebox web app for the Flentrop at 50 exhibit, modelled on the Wurlitzer 3700 "Americana" (1972–73), in Duke Navy and Duke Royal Blue: sparkle cabinet, ribbed panels, the black selector plate with its light rod and yellow buttons, a glass title deck in large, high-contrast type, and "Record playing" in the centre. A window below the nameplate shows the record changer at work. It's a plain static website: no build step, no database, no server code. The same folder can go on the web for anyone to use, or run on the exhibit MacBook with no internet.
 
 ## Put it on the web, with the music on MEGA
 
@@ -29,10 +29,11 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 ## How visitors use it
 
 - Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
-- The deck shows two pages: **A–K** and **L–S**. Switch with the two buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page.
-- Picks wait in line (up to 12). The lamps in the small window right of the plate show **Make selection**, **Selection made** (flashes when a pick is accepted) and **Record playing**.
-- When a record changes, the light rod chases and the motor whirrs while the record carousel turns, the gripper lifts the disc onto the turntable, and the tone arm swings over. While music plays, the rod's segments follow the music like a spectrum meter, and the coloured ribbons in the two windows flow and swell with it.
+- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
+- Picks wait in line (up to 12). The whole line shows under "Up next" in the centre column, in order, and scrolls with a finger when it is long. Tapping a song there shows where it is on the deck. The lamps in the small window right of the plate show **Make selection**, **Selection made** (lights when a pick is accepted; there's no chime) and **Record playing**.
+- When a record changes, the light rod chases and the motor whirrs while the record carousel turns, the gripper lifts the disc onto the turntable, and the tone arm swings over. While music plays, the rod's segments follow the music like a spectrum meter, and the ribbons in the two windows flow and swell with it.
 - **Sound starts with the tap that picks a song.** No extra "tap to start" is needed. On the exhibit Mac, the launcher runs Chrome with autoplay allowed, so sound never waits on a gesture there at all.
+- **Full screen:** in a web browser the jukebox fills the whole screen on the first touch (`autoFullscreen` in `config.js`). Browsers don't allow full screen before a touch. On the exhibit Mac the launcher opens Chrome already full screen. It is drawn at 1920×1080 and scales to fit, so a 4K (3840×2160) screen shows it exactly twice as large and stays sharp.
 - When nobody has touched it for 45 seconds, it goes into attract mode: chasing lights, "Touch any title to play", and pages flipping on their own.
 
 ## Staff panel

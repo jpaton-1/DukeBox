@@ -18,6 +18,7 @@ window.DUKEBOX_CONFIG = {
   // "coin"  = visitors tap a pretend dime (1 play) or quarter (3 plays) first, 1974 pricing.
   creditMode: "free",
 
+  lettersPerPage: 4,             // letter columns shown at once; fewer = larger type (4 suits older visitors)
   maxQueue: 12,                  // most songs waiting in line at once
   maxPlaySeconds: 0,             // 0 = play every piece in full; e.g. 240 fades out long pieces at 4 minutes
   attractAfterSeconds: 45,       // light show + "touch to play" when nobody has touched it for this long
@@ -25,5 +26,6 @@ window.DUKEBOX_CONFIG = {
   musicVolume: 0.9,              // 0 to 1
   effectsVolume: 0.35,           // clicks, chimes and mechanism sounds; 0 turns them off
   adminHoldSeconds: 3,           // hold the DukeBox logo this long for the staff panel
+  autoFullscreen: true,          // fill the whole screen on the first touch (web browsers); Esc leaves full screen
   hideCursor: false              // true on the touchscreen to hide the mouse pointer
 };

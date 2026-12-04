@@ -223,15 +223,13 @@
   let lastTouch = Date.now();
   const freePlay = () => CFG.creditMode !== "coin";
 
-  /* ------------------------------------------------------------ title deck: 10 letter columns per page (A–K, L–V) */
+  /* ------------------------------------------------------------ title deck: a few letter columns per page, in large type */
   const usedLetters = LETTERS.slice(0, Math.ceil(TRACKS.length / 10));
+  const PER_SIDE = Math.max(1, Math.round((CFG.lettersPerPage || 4) / 2));   // letter columns each side of "Record playing"
   const pages = [];
-  for (let i = 0; i < usedLetters.length; i += 10) pages.push(usedLetters.slice(i, i + 10));
+  for (let i = 0; i < usedLetters.length; i += PER_SIDE * 2) pages.push(usedLetters.slice(i, i + PER_SIDE * 2));
   const deckLeft = $("#deckLeft"), deckRight = $("#deckRight"), tabsEl = $("#pageTabs");
-  // pastel strip colours, one per album, like the coloured 45 rpm title strips
-  const PASTELS = ["#f6b9d3", "#f7e48c", "#bfe6a9", "#aecbf2", "#f8cfa0", "#d6c5f1", "#a9e3e0", "#f3f0e4"];
-  const albums = [...new Set(TRACKS.map((t) => t.album))];
-  const pastel = (t) => PASTELS[albums.indexOf(t.album) % PASTELS.length];
+  document.documentElement.style.setProperty("--cols", PER_SIDE);
 
   function stripFor(code, n) {
     const t = byCode.get(code);
@@ -239,15 +237,14 @@
     const b = el("button", "strip" + (t.available ? "" : " soon"));
     b.dataset.code = code;
     b.style.setProperty("--n", n);
-    b.style.setProperty("--pc", pastel(t));
-    b.innerHTML = `<span class="piece">${esc(t.piece)}</span><span class="who">${esc(t.short)}</span>`;
+    b.innerHTML = `<span class="piece">${esc(t.piece)}<span class="who">${esc(t.short)}</span></span>`;
     b.addEventListener("click", () => tapStrip(code));
     return b;
   }
   function buildHalf(p, side) {
     const pg = el("div", "page");
-    for (let c = 0; c < 5; c++) {
-      const L = pages[p][side * 5 + c];
+    for (let c = 0; c < PER_SIDE; c++) {
+      const L = pages[p][side * PER_SIDE + c];
       const col = el("div", "col");
       col.appendChild(el("div", "col-head", L || ""));
       NUMBERS.forEach((N, k) => {
@@ -261,7 +258,7 @@
     return pg;
   }
   pages.forEach((pl, p) => {
-    const tb = el("button", "", `${pl[0]}–${pl[pl.length - 1]}`);
+    const tb = el("button", "", pl.length > 1 ? `${pl[0]}–${pl[pl.length - 1]}` : pl[0]);
     tb.addEventListener("click", () => { SFX.click(); showPage(p); });
     tabsEl.appendChild(tb);
   });
@@ -326,8 +323,8 @@
 
   /* ------------------------------------------------------------ yellow push buttons + pricing-card messages */
   const letterKeys = $("#letterKeys"), numberKeys = $("#numberKeys"), keyEls = {};
-  LETTERS.forEach((L) => {
-    const k = el("button", "key" + (usedLetters.includes(L) ? "" : " dim"), L);
+  usedLetters.forEach((L) => {
+    const k = el("button", "key", L);
     k.addEventListener("click", () => pressLetter(L)); letterKeys.appendChild(k); keyEls[L] = k;
   });
   NUMBERS.forEach((N) => {
@@ -396,7 +393,7 @@
     if (!freePlay()) { if (credits <= 0) return reject("Insert a coin first"); credits--; renderCredits(); }
     queue.push(t);
     prefetch();
-    SFX.chime(); flashMade();
+    flashMade();
     const ahead = queue.length - (current || busy ? 0 : 1);
     say(ahead > 0 ? `${code} selected · ${ordinal(ahead)} in line` : `${code} selected · coming up`, "good", 3200);
     if (strip) { strip.classList.remove("flash"); void strip.offsetWidth; strip.classList.add("flash"); }
@@ -423,10 +420,20 @@
 
   /* ------------------------------------------------------------ now playing + queue */
   const nowTag = $("#nowTag"), nowTime = $("#nowTime"), nowCode = $("#nowCode"), nowPiece = $("#nowPiece"),
-        nowComposer = $("#nowComposer"), nowMeta = $("#nowMeta"), progress = $("#progress"), upnext = $("#upnext");
+        nowComposer = $("#nowComposer"), nowMeta = $("#nowMeta"), progress = $("#progress"), upnext = $("#upnext"), qHead = $("#qHead");
+  // tapping a song in the line shows where it is on the deck
+  upnext.addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    const code = li.dataset.code, p = pageOf(code);
+    if (p >= 0 && p !== page) showPage(p);
+    setTimeout(() => { const s = stripEl(code); if (s) { s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); } }, p !== page ? 480 : 0);
+  });
   function renderQueue() {
     dispQueue.textContent = `${queue.length} waiting`;
-    upnext.innerHTML = queue.length ? `Next: ${queue.slice(0, 3).map((t) => `<b>${t.code}</b> ${esc(lastName(t))}`).join(", ")}${queue.length > 3 ? ` +${queue.length - 3}` : ""}` : "";
+    // the whole line, in order; it scrolls when it's longer than the column
+    qHead.textContent = queue.length ? `Up next · ${queue.length} in line` : "Nothing in line yet";
+    upnext.innerHTML = queue.map((t, i) =>
+      `<li data-code="${t.code}"><span class="q-n">${i + 1}</span><b>${t.code}</b><span class="q-t">${esc(t.piece)}<i>${esc(t.short)}</i></span></li>`).join("");
   }
   function renderNow(t, tag) {
     nowTag.textContent = tag; nowTag.classList.toggle("live", tag === "Now playing");
@@ -444,7 +451,7 @@
 
   /* ------------------------------------------------------------ record changer (mechanism window) */
   const donut = $("#donut"), gripper = $("#gripper"), flydisc = $("#flydisc"), tt = $("#tt"), ttDisc = $("#ttDisc"), arm = $("#arm");
-  const LABELS = ["#c8202c", "#1f5fbf", "#e0a000", "#2f8a4f", "#9a2fbf", "#e05a1a"];
+  const LABELS = ["#00539B", "#012169"];   // Duke Royal Blue and Navy record labels
   let donutRot = 0;
   async function loadRecord(t, srcP) {
     const lab = LABELS[t.index % LABELS.length];
@@ -563,14 +570,12 @@
   // If the audio engine ever gets suspended mid-song (e.g. the OS sleeps the sound device), quietly wake it.
   setInterval(() => { if (current && !busy && ac && ac.state === "suspended") ac.resume().catch(() => {}); }, 1000);
 
-  /* ------------------------------------------------------------ light show: rainbow rod, ribbon windows, glowing panels */
+  /* ------------------------------------------------------------ light show: light rod, ribbon windows, glowing panels */
   const BANDS = 16;
   const bandLv = new Float32Array(BANDS);
-  const ROD_COLORS = ["#39ff6a", "#ffe23c", "#ff9a1e", "#ff3c3c", "#2aa8ff", "#ff5ad8", "#30e0ff", "#b6ff3c", "#ffffff"];
   const rodEl = $("#rod"), rod = [];
   for (let i = 0; i < 64; i++) {
     const s = el("i");
-    s.style.setProperty("--c", ROD_COLORS[(i * 7 + (i % 3)) % ROD_COLORS.length]);
     s.style.setProperty("--lv", 0);
     rodEl.appendChild(s); rod.push({ s, lv: 0, band: Math.min(BANDS - 1, Math.floor((i / 64) * BANDS)) });
   }
@@ -644,7 +649,15 @@
 
   /* ------------------------------------------------------------ attract mode */
   function exitAttract() { if (document.body.classList.contains("attract")) { document.body.classList.remove("attract"); if (!current) renderNow(null, "Ready"); } }
-  document.addEventListener("pointerdown", () => { lastTouch = Date.now(); unlockAudio(); exitAttract(); }, true);
+  document.addEventListener("pointerdown", () => { lastTouch = Date.now(); unlockAudio(); exitAttract(); goFullscreen(); }, true);
+  // Fill the whole screen on the first touch (browsers only allow full screen after a touch or click).
+  // In the exhibit launcher Chrome already runs full screen (kiosk mode), so this changes nothing there.
+  function goFullscreen() {
+    if (CFG.autoFullscreen === false || document.fullscreenElement || document.webkitFullscreenElement) return;
+    if (!admin.hidden) return;
+    const d = document.documentElement, req = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (req) try { const r = req.call(d, { navigationUI: "hide" }); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  }
   document.addEventListener("keydown", () => { lastTouch = Date.now(); unlockAudio(); }, true);
   let attractTick = 0;
   setInterval(() => {
