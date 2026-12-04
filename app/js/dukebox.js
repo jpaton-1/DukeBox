@@ -444,7 +444,7 @@
      scene (.floor), so the record keeps its true size at every step. */
   const carousel = $("#carousel"), carrier = $("#carrier"), ttRec = $("#ttRec"), tonearm = $("#tonearm");
   const SLOTS = 48, STEP = 360 / SLOTS, RING = 66, HALF = 28;   // ring radius and record radius, floor px
-  const CX = 360, CY = 170, TX = 580, TY = 170;                  // ring centre and turntable centre
+  const CX = 178, CY = 170, TX = 398, TY = 170;                  // ring centre and turntable centre
   const LABELS = ["#00539B", "#012169", "#f3efe2"];               // Duke Royal Blue, Navy, and cream labels
   const ringRecs = [];
   for (let i = 0; i < SLOTS; i++) {

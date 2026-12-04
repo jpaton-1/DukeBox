@@ -38,14 +38,6 @@
         <div class="half left" id="deckLeft"></div>
         <div class="nowcol" id="now">
           <div class="pl-msg" id="dispMsg">Press a letter, then a number</div>
-          <div class="pl-label">Record playing</div>
-          <div class="pl-code" id="nowCode">—</div>
-          <div class="pl-tag" id="nowTag">Ready</div>
-          <div class="pl-piece" id="nowPiece">Choose a selection</div>
-          <div class="pl-composer" id="nowComposer"></div>
-          <div class="pl-meta" id="nowMeta"></div>
-          <div class="pl-progress"><i id="progress"></i></div>
-          <div class="pl-time" id="nowTime"></div>
           <div class="pl-queue">
             <div class="pl-qhead" id="qHead">Up next</div>
             <ol class="pl-qlist" id="upnext"></ol>
@@ -57,9 +49,20 @@
       </div>
     </section>
 
-    <!-- ===== lower turquoise panel: nameplate + mechanism window ===== -->
+    <!-- ===== lower panel: nameplate, record playing now, record changer window ===== -->
     <section class="panel lower">
       <div class="nameplate" id="logo" title="Hold for staff panel"><span class="script">DukeBox</span></div>
+      <!-- record playing now -->
+      <div class="np">
+        <div class="np-code" id="nowCode">♪</div>
+        <div class="np-body">
+          <div class="np-top"><span class="np-tag" id="nowTag">Ready</span><span class="np-time" id="nowTime"></span></div>
+          <div class="np-piece" id="nowPiece">Choose a selection</div>
+          <div class="np-composer" id="nowComposer"></div>
+          <div class="np-meta" id="nowMeta"></div>
+          <div class="np-progress"><i id="progress"></i></div>
+        </div>
+      </div>
       <div class="mech" aria-hidden="true">
         <div class="mech-in">
           <!-- one 3D scene, one scale: the record ring ("donut"), the turntable, the tone arm and the
