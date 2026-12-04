@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DukeBox · Duke University Chapel</title>
+<link rel="stylesheet" href="css/dukebox.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Cabinet modelled on the Wurlitzer 3700 "Americana" (1972–73): navy sparkle frame with chrome trim,
+       turquoise ribbed panels, stepped black selector plate, slanted glass title deck, script nameplate,
+       wood band and black base. The mechanism window shows the record changer at work. -->
+  <div class="cabinet">
+
+    <!-- ===== upper turquoise panel with the selector plate ===== -->
+    <section class="panel upper">
+      <div class="plate">
+        <div class="rod" id="rod" aria-hidden="true"></div>
+        <div class="buttons">
+          <div class="btnrow" id="letterKeys"></div>
+          <button class="key reset" id="resetKey">Reset</button>
+          <div class="btnrow" id="numberKeys"></div>
+        </div>
+        <div class="card">
+          <div class="card-text">
+            <div class="card-title" id="dispCredits">Free play</div>
+            <div class="card-msg" id="dispMsg">Press a letter, then a number</div>
+            <div class="card-small" id="dispQueue"></div>
+          </div>
+          <div class="coins">
+            <button class="coin dime" data-coin="1" aria-label="Insert a dime">10¢</button>
+            <button class="coin quarter" data-coin="3" aria-label="Insert a quarter">25¢</button>
+            <div class="slot"></div>
+            <div class="reject"></div>
+          </div>
+        </div>
+        <div class="wordmark">Duke University Chapel</div>
+      </div>
+      <div class="step">
+        <div class="ribbonwin small">
+          <div class="lamps">
+            <span class="lamp" id="lampSelect"><span id="lampSelectTxt">Make selection</span></span>
+            <span class="lamp" id="lampMade">Selection made</span>
+            <span class="lamp" id="lampPlaying">Record playing</span>
+          </div>
+          <svg class="ribbons" id="ribbonsA" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="ribbonwin big">
+          <svg class="ribbons" id="ribbonsB" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== slanted glass title deck ===== -->
+    <section class="deck">
+      <div class="deck-glass" id="rackWindow">
+        <div class="half left" id="deckLeft"></div>
+        <div class="playing" id="now">
+          <div class="pl-label">Record playing</div>
+          <div class="pl-code" id="nowCode">—</div>
+          <div class="pl-tag" id="nowTag">Ready</div>
+          <div class="pl-piece" id="nowPiece">Choose a selection</div>
+          <div class="pl-composer" id="nowComposer"></div>
+          <div class="pl-meta" id="nowMeta"></div>
+          <div class="pl-progress"><i id="progress"></i></div>
+          <div class="pl-time" id="nowTime"></div>
+          <div class="pl-next" id="upnext"></div>
+          <div class="pl-pages" id="pageTabs"></div>
+        </div>
+        <div class="half right" id="deckRight"></div>
+        <div class="glass-sheen" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===== lower turquoise panel: nameplate + mechanism window ===== -->
+    <section class="panel lower">
+      <div class="nameplate" id="logo" title="Hold for staff panel"><span class="script">DukeBox</span></div>
+      <div class="plaque">The Flentrop Organ at 50</div>
+      <div class="mech" aria-hidden="true">
+        <div class="mech-in">
+          <div class="donut-wrap"><div class="donut" id="donut"></div><div class="donut-hub"></div></div>
+          <div class="gripper" id="gripper"></div>
+          <div class="tt-wrap">
+            <div class="tt-base"></div>
+            <div class="tt" id="tt"><div class="tt-disc" id="ttDisc"><i></i></div></div>
+          </div>
+          <div class="arm" id="arm"><i></i></div>
+          <div class="flydisc" id="flydisc"></div>
+          <div class="mech-label">Record changer</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="woodband" aria-hidden="true"></div>
+    <div class="base" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Staff panel: hold the DukeBox nameplate -->
+<div class="admin" id="admin" hidden>
+  <div class="admin-card">
+    <h2>DukeBox staff panel</h2>
+    <label>Music volume <input type="range" id="admVol" min="0" max="1" step="0.05"></label>
+    <label>Effects volume <input type="range" id="admSfx" min="0" max="1" step="0.05"></label>
+    <label>Mode
+      <select id="admMode"><option value="free">Free play</option><option value="coin">Coin play (pretend coins)</option></select>
+    </label>
+    <div class="admin-btns">
+      <button id="admSkip">Skip current song</button>
+      <button id="admClear">Stop &amp; clear line</button>
+      <button id="admFull">Full screen</button>
+      <button id="admReload">Reload</button>
+      <button id="admClose" class="primary">Close</button>
+    </div>
+    <p class="admin-note" id="admStats"></p>
+  </div>
+</div>
+
+<script src="js/vendor/megajs.js"></script>
+<script src="config.js"></script>
+<script src="data/tracks.js"></script>
+<script src="js/dukebox.js"></script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+/* DukeBox — jukebox logic: title deck, push buttons, lamps, queue, record changer, music source (MEGA or local), light show. */
+(() => {
+  "use strict";
+
+  const CFG = Object.assign({
+    megaFolder: "", audioBase: "audio/", audioExt: ".m4a", creditMode: "free", maxQueue: 12, maxPlaySeconds: 0,
+    attractAfterSeconds: 45, clearSelectionAfterSeconds: 8, musicVolume: 0.9, effectsVolume: 0.35,
+    adminHoldSeconds: 3, hideCursor: false
+  }, window.DUKEBOX_CONFIG || {});
+  // Staff-panel changes survive a reload on this machine.
+  try { Object.assign(CFG, JSON.parse(localStorage.getItem("dukebox.staff") || "{}")); } catch (e) {}
+  const saveStaff = () => localStorage.setItem("dukebox.staff", JSON.stringify({
+    musicVolume: CFG.musicVolume, effectsVolume: CFG.effectsVolume, creditMode: CFG.creditMode }));
+
+  const TRACKS = window.DUKEBOX_TRACKS || [];
+  const LETTERS = "ABCDEFGHJKLMNPQRSTUV".split("");
+  const NUMBERS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+  const byCode = new Map(TRACKS.map((t, i) => [t.code, Object.assign(t, { index: i })]));
+
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fmt = (s) => { if (!isFinite(s)) return "--:--"; s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const lastName = (t) => t.short.split(" ").slice(-1)[0];
+
+  /* ------------------------------------------------------------ stage fit */
+  const stage = $("#stage");
+  function fit() { stage.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+  addEventListener("resize", fit); fit();
+  if (CFG.hideCursor) document.body.classList.add("hide-cursor");
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("gesturestart", (e) => e.preventDefault());
+
+  /* ------------------------------------------------------------ sound effects (synthesised, no files) */
+  let ac = null, analyser = null, sfxGain = null;
+  function audioCtx() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      sfxGain = ac.createGain(); sfxGain.gain.value = CFG.effectsVolume; sfxGain.connect(ac.destination);
+    }
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    return ac;
+  }
+  const sfxOn = () => audioCtx() && ac.state === "running" && CFG.effectsVolume > 0;
+  function noise(dur) {
+    const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(); s.buffer = b; return s;
+  }
+  const SFX = {
+    click() {
+      if (!sfxOn()) return;
+      const t = ac.currentTime, n = noise(0.05), f = ac.createBiquadFilter(), g = ac.createGain();
+      f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 2;
+      g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      n.connect(f).connect(g).connect(sfxGain); n.start(t);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.05);
+      og.gain.setValueAtTime(0.5, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o.connect(og).connect(sfxGain); o.start(t); o.stop(t + 0.07);
+    },
+    chime() {
+      if (!sfxOn()) return;
+      const t = ac.currentTime;
+      [[1046.5, 0], [1568, 0.11]].forEach(([fq, dt]) => {
+        [1, 2.76].forEach((h, k) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine"; o.frequency.value = fq * h;
+          g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(k ? 0.08 : 0.32, t + dt + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 1.3);
+          o.connect(g).connect(sfxGain); o.start(t + dt); o.stop(t + dt + 1.4);
+        });
+      });
+    },
+    buzz() {
+      if (!sfxOn()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "square"; o.frequency.value = 110;
+      g.gain.setValueAtTime(0.12, t); g.gain.setValueAtTime(0.12, t + 0.25); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      o.connect(g).connect(sfxGain); o.start(t); o.stop(t + 0.34);
+    },
+    whirr(dur) {  // record-changer motor
+      if (!sfxOn()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(38, t); o.frequency.linearRampToValueAtTime(62, t + dur * 0.4); o.frequency.linearRampToValueAtTime(34, t + dur);
+      f.type = "lowpass"; f.frequency.value = 420;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.2); g.gain.setValueAtTime(0.22, t + dur - 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f).connect(g).connect(sfxGain); o.start(t); o.stop(t + dur + 0.05);
+      const n = noise(dur), nf = ac.createBiquadFilter(), ng = ac.createGain();
+      nf.type = "bandpass"; nf.frequency.value = 900; nf.Q.value = 0.7;
+      ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.05, t + 0.2); ng.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      n.connect(nf).connect(ng).connect(sfxGain); n.start(t);
+    },
+    thunk() {
+      if (!sfxOn()) return;
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18);
+      g.gain.setValueAtTime(0.7, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g).connect(sfxGain); o.start(t); o.stop(t + 0.25);
+    },
+    crackle(dur = 1.2) {  // needle drop
+      if (!sfxOn()) return;
+      const t = ac.currentTime, b = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() < 0.0016 ? (Math.random() * 2 - 1) : (Math.random() * 2 - 1) * 0.02;
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = b; f.type = "highpass"; f.frequency.value = 900;
+      g.gain.setValueAtTime(0.9, t); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      s.connect(f).connect(g).connect(sfxGain); s.start(t);
+      SFX.thunk();
+    },
+    coin() {
+      if (!sfxOn()) return;
+      const t = ac.currentTime;
+      [0, 0.09, 0.15].forEach((dt, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = [2400, 3100, 2700][i];
+        g.gain.setValueAtTime(0.18, t + dt); g.gain.exponentialRampToValueAtTime(0.001, t + dt + 0.25);
+        o.connect(g).connect(sfxGain); o.start(t + dt); o.stop(t + dt + 0.3);
+      });
+    }
+  };
+
+  /* ------------------------------------------------------------ music player
+     The music must never wait for an extra tap:
+     - Picking a song is itself a touch, and that touch also "unlocks" the player for every later song.
+     - The light show taps into the music only if the browser's audio engine is already running;
+       otherwise the music plays directly and the lights follow a simulated pattern.
+     - In the kiosk launcher, Chrome runs with autoplay allowed, so no gesture is needed at all. */
+  const audio = new Audio();
+  audio.preload = "auto";
+  audio.volume = CFG.musicVolume;
+  const SILENCE = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";  // 0.05 s of silence
+  let unlocked = false;
+  function unlockAudio() {
+    audioCtx();
+    if (unlocked || current || busy) return;
+    unlocked = true;
+    try { audio.src = SILENCE; const p = audio.play(); if (p) p.then(() => audio.pause(), () => { unlocked = false; }); } catch (e) { unlocked = false; }
+  }
+  function connectAnalyser() {
+    if (analyser || !location.protocol.startsWith("http") || !ac || ac.state !== "running") return;
+    const sameOrigin = !!CFG.megaFolder || new URL(CFG.audioBase, location.href).origin === location.origin;
+    if (!sameOrigin) return;  // music from another site without CORS can't be read; lights fall back to simulation
+    try {
+      const src = ac.createMediaElementSource(audio);
+      analyser = ac.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.78;
+      src.connect(analyser).connect(ac.destination);
+    } catch (e) { console.warn("Light show running without the analyser:", e); }
+  }
+
+  /* ------------------------------------------------------------ where the music comes from */
+  // A public MEGA folder link (megaFolder) holding <record id>.m4a files, downloaded and decrypted
+  // in the browser by megajs. Anything not found there falls back to the local audio folder.
+  let megaIndex = null;
+  function megaFiles() {
+    if (!megaIndex) {
+      megaIndex = (async () => {
+        if (!window.mega || !window.mega.File) throw new Error("MEGA library (js/vendor/megajs.js) did not load");
+        const root = window.mega.File.fromURL(CFG.megaFolder);
+        await root.loadAttributes();
+        const map = new Map();
+        const walk = (n) => { if (n.directory) (n.children || []).forEach(walk); else map.set(n.name, n); };
+        walk(root);
+        console.info(`DukeBox: MEGA folder has ${map.size} audio files`);
+        return map;
+      })();
+      megaIndex.catch(() => { setTimeout(() => (megaIndex = null), 30000); });  // retry later
+    }
+    return megaIndex;
+  }
+  const localURL = (t) => CFG.audioBase + t.id + CFG.audioExt;
+  // On the exhibit Mac (served from this computer by Start DukeBox.command) the audio folder is right here,
+  // so play it directly and leave MEGA's download allowance alone. Everywhere else, MEGA comes first.
+  const onKiosk = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const useMega = !!CFG.megaFolder && !(onKiosk && CFG.kioskUsesLocalAudio !== false);
+  let megaRestUntil = 0;       // after MEGA refuses (download limit) or stalls, leave it alone for a while
+  const MEGA_TIMEOUT = 60000, MEGA_REST = 10 * 60000;
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
+  async function localExists(t) {
+    try { const r = await fetch(localURL(t), { method: "HEAD" }); return r.ok; } catch (e) { return false; }
+  }
+  const fetched = new Map();  // record id -> Promise<playable URL, or null when the recording can't be had right now>
+  function sourceFor(t) {
+    if (!useMega) return Promise.resolve(localURL(t));
+    if (!fetched.has(t.id)) {
+      const p = (async () => {
+        try {
+          if (Date.now() < megaRestUntil) throw new Error("resting after a download limit");
+          const f = (await withTimeout(megaFiles(), 20000)).get(t.id + CFG.audioExt);
+          if (!f) throw new Error("not in the MEGA folder");
+          const buf = await withTimeout(f.downloadBuffer(), MEGA_TIMEOUT);
+          return URL.createObjectURL(new Blob([buf], { type: "audio/mp4" }));
+        } catch (e) {
+          const msg = String((e && e.message) || e);
+          if (/limit|quota|509|bandwidth|timed out/i.test(msg) && !/resting/.test(msg)) megaRestUntil = Date.now() + MEGA_REST;
+          console.warn(`DukeBox: ${t.code} from MEGA failed (${msg})`);
+          fetched.delete(t.id);  // try MEGA again next time
+          return (await localExists(t)) ? localURL(t) : null;
+        }
+      })();
+      fetched.set(t.id, p);
+    }
+    return fetched.get(t.id);
+  }
+  function prefetch() { queue.slice(0, 2).forEach((t) => sourceFor(t)); }
+  function release(t) {
+    if (!t || !useMega || queue.some((q) => q.id === t.id)) return;
+    const p = fetched.get(t.id); fetched.delete(t.id);
+    if (p) p.then((u) => { if (u && u.startsWith("blob:")) URL.revokeObjectURL(u); });
+  }
+  if (useMega) megaFiles().catch(() => {});  // look up the folder early so the first pick is quick
+
+  /* ------------------------------------------------------------ state */
+  let queue = [];
+  let current = null;
+  let busy = false;
+  let credits = 0;
+  let pendingLetter = null, pendingTimer = null;
+  let page = 0;
+  let lastTouch = Date.now();
+  const freePlay = () => CFG.creditMode !== "coin";
+
+  /* ------------------------------------------------------------ title deck: 10 letter columns per page (A–K, L–V) */
+  const usedLetters = LETTERS.slice(0, Math.ceil(TRACKS.length / 10));
+  const pages = [];
+  for (let i = 0; i < usedLetters.length; i += 10) pages.push(usedLetters.slice(i, i + 10));
+  const deckLeft = $("#deckLeft"), deckRight = $("#deckRight"), tabsEl = $("#pageTabs");
+  // pastel strip colours, one per album, like the coloured 45 rpm title strips
+  const PASTELS = ["#f6b9d3", "#f7e48c", "#bfe6a9", "#aecbf2", "#f8cfa0", "#d6c5f1", "#a9e3e0", "#f3f0e4"];
+  const albums = [...new Set(TRACKS.map((t) => t.album))];
+  const pastel = (t) => PASTELS[albums.indexOf(t.album) % PASTELS.length];
+
+  function stripFor(code, n) {
+    const t = byCode.get(code);
+    if (!t) return el("div", "strip empty");
+    const b = el("button", "strip" + (t.available ? "" : " soon"));
+    b.dataset.code = code;
+    b.style.setProperty("--n", n);
+    b.style.setProperty("--pc", pastel(t));
+    b.innerHTML = `<span class="piece">${esc(t.piece)}</span><span class="who">${esc(t.short)}</span>`;
+    b.addEventListener("click", () => tapStrip(code));
+    return b;
+  }
+  function buildHalf(p, side) {
+    const pg = el("div", "page");
+    for (let c = 0; c < 5; c++) {
+      const L = pages[p][side * 5 + c];
+      const col = el("div", "col");
+      col.appendChild(el("div", "col-head", L || ""));
+      NUMBERS.forEach((N, k) => {
+        const row = el("div", "row");
+        row.appendChild(el("span", "num", N));
+        row.appendChild(L ? stripFor(L + N, c * 10 + k) : el("div", "strip empty"));
+        col.appendChild(row);
+      });
+      pg.appendChild(col);
+    }
+    return pg;
+  }
+  pages.forEach((pl, p) => {
+    const tb = el("button", "", `${pl[0]}–${pl[pl.length - 1]}`);
+    tb.addEventListener("click", () => { SFX.click(); showPage(p); });
+    tabsEl.appendChild(tb);
+  });
+  let halves = [buildHalf(0, 0), buildHalf(0, 1)];
+  deckLeft.appendChild(halves[0]); deckRight.appendChild(halves[1]);
+  function showPage(p, dir) {
+    p = (p + pages.length) % pages.length;
+    if (p === page) { decorateStrips(); return; }
+    dir = dir || (p > page ? "next" : "prev");
+    halves.forEach((h) => { h.classList.add("leave-" + dir); setTimeout(() => h.remove(), 470); });
+    halves = [buildHalf(p, 0), buildHalf(p, 1)];
+    halves.forEach((h) => h.classList.add("enter-" + dir));
+    deckLeft.appendChild(halves[0]); deckRight.appendChild(halves[1]);
+    page = p;
+    SFX.whirr(0.45);
+    decorateStrips();
+  }
+  let swallowClick = false;
+  (() => {  // swipe across the deck to change pages
+    let x0 = null, y0 = 0;
+    const w = $("#rackWindow");
+    w.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
+    w.addEventListener("pointerup", (e) => {
+      if (x0 == null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        swallowClick = true; setTimeout(() => (swallowClick = false), 80);
+        showPage(page + (dx < 0 ? 1 : -1), dx < 0 ? "next" : "prev");
+      }
+    });
+  })();
+  function decorateStrips() {
+    [...tabsEl.children].forEach((t, i) => t.classList.toggle("on", i === page));
+    document.querySelectorAll(".half .page:not([class*=leave]) .strip[data-code]").forEach((s) => {
+      const c = s.dataset.code, qi = queue.findIndex((t) => t.code === c);
+      s.classList.toggle("playing", !!current && current.code === c);
+      s.classList.toggle("queued", qi >= 0);
+      let b = s.querySelector(".badge");
+      const txt = current && current.code === c ? "♪" : qi >= 0 ? String(qi + 1) : "";
+      if (txt && !b) { b = el("span", "badge"); s.appendChild(b); }
+      if (b) { if (txt) b.textContent = txt; else b.remove(); }
+    });
+  }
+  const stripEl = (code) => document.querySelector(`.half .page:not([class*=leave]) .strip[data-code="${code}"]`);
+  const pageOf = (code) => pages.findIndex((pl) => pl.includes(code[0]));
+
+  /* ------------------------------------------------------------ lamps (in the left ribbon window) */
+  const lampSelect = $("#lampSelect"), lampMade = $("#lampMade"), lampPlaying = $("#lampPlaying"), lampSelectTxt = $("#lampSelectTxt");
+  let madeTimer = null;
+  function renderLamps() {
+    const canPick = freePlay() || credits > 0;
+    lampSelectTxt.textContent = canPick ? "Make selection" : "Insert coin";
+    lampSelect.classList.toggle("on", canPick || !!pendingLetter);
+    lampSelect.classList.toggle("blink", !!pendingLetter || !canPick);
+    lampPlaying.classList.toggle("on", !!current);
+  }
+  function flashMade() {
+    lampMade.classList.add("on"); clearTimeout(madeTimer);
+    madeTimer = setTimeout(() => lampMade.classList.remove("on"), 2600);
+  }
+
+
+  /* ------------------------------------------------------------ yellow push buttons + pricing-card messages */
+  const letterKeys = $("#letterKeys"), numberKeys = $("#numberKeys"), keyEls = {};
+  LETTERS.forEach((L) => {
+    const k = el("button", "key" + (usedLetters.includes(L) ? "" : " dim"), L);
+    k.addEventListener("click", () => pressLetter(L)); letterKeys.appendChild(k); keyEls[L] = k;
+  });
+  NUMBERS.forEach((N) => {
+    const k = el("button", "key", N);
+    k.addEventListener("click", () => pressNumber(N)); numberKeys.appendChild(k); keyEls["#" + N] = k;
+  });
+  $("#resetKey").addEventListener("click", () => { SFX.click(); clearPending(); say(idleHint()); });
+
+  const dispMsg = $("#dispMsg");
+  let msgTimer = null;
+  function say(text, kind, hold) {
+    dispMsg.textContent = text;
+    dispMsg.className = "card-msg" + (kind ? " " + kind + " blink" : "");
+    clearTimeout(msgTimer);
+    if (hold) msgTimer = setTimeout(() => say(idleHint()), hold);
+  }
+  const idleHint = () => (freePlay() || credits > 0 ? "Press a letter, then a number" : "Insert a coin to play");
+  // the pressed buttons stay lit, as on the machine
+  const lightKey = (id, on) => keyEls[id] && keyEls[id].classList.toggle("lit", on);
+  let selLit = [];
+  function showSel(L, N) {
+    selLit.forEach((id) => lightKey(id, false)); selLit = [];
+    if (L) { lightKey(L, true); selLit.push(L); }
+    if (N) { lightKey("#" + N, true); selLit.push("#" + N); }
+  }
+  function clearPending() { pendingLetter = null; clearTimeout(pendingTimer); showSel(); renderLamps(); }
+  function pressLetter(L) {
+    SFX.click();
+    pendingLetter = L; showSel(L);
+    const ok = usedLetters.includes(L);
+    say(ok ? `${L} — now press a number` : `No selections on ${L}`, ok ? "" : "bad", ok ? 0 : 2500);
+    const p = pageOf(L);
+    if (p >= 0 && p !== page) showPage(p);
+    renderLamps();
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => { clearPending(); say(idleHint()); }, CFG.clearSelectionAfterSeconds * 1000);
+  }
+  function pressNumber(N) {
+    SFX.click();
+    if (!pendingLetter) { lightKey("#" + N, true); setTimeout(() => lightKey("#" + N, false), 300); say("Press a letter first", "bad", 2200); return; }
+    const code = pendingLetter + N;
+    showSel(pendingLetter, N);
+    pendingLetter = null; clearTimeout(pendingTimer); renderLamps();
+    setTimeout(() => { if (!pendingLetter) showSel(); }, 1600);
+    choose(code);
+  }
+  async function tapStrip(code) {
+    if (swallowClick) { swallowClick = false; return; }
+    clearPending();  // replay the presses so visitors learn the letter–number system
+    keyEls[code[0]].classList.add("press"); pressLetter(code[0]);
+    await wait(170); keyEls[code[0]].classList.remove("press");
+    const nk = keyEls["#" + code[1]]; nk.classList.add("press"); pressNumber(code[1]);
+    await wait(170); nk.classList.remove("press");
+  }
+
+
+  function choose(code) {
+    const t = byCode.get(code), strip = stripEl(code);
+    const reject = (msg) => { SFX.buzz(); say(msg, "bad", 2600); if (strip) { strip.classList.remove("nope"); void strip.offsetWidth; strip.classList.add("nope"); } };
+    if (!t) return reject(`${code} — no such selection`);
+    if (!t.available) return reject(`${code} coming soon`);
+    if (current && current.code === code) return reject(`${code} is playing now`);
+    const qi = queue.findIndex((q) => q.code === code);
+    if (qi >= 0) return reject(`${code} already in line (#${qi + 1})`);
+    if (queue.length >= CFG.maxQueue) return reject("Line is full — please wait");
+    if (!freePlay()) { if (credits <= 0) return reject("Insert a coin first"); credits--; renderCredits(); }
+    queue.push(t);
+    prefetch();
+    SFX.chime(); flashMade();
+    const ahead = queue.length - (current || busy ? 0 : 1);
+    say(ahead > 0 ? `${code} selected · ${ordinal(ahead)} in line` : `${code} selected · coming up`, "good", 3200);
+    if (strip) { strip.classList.remove("flash"); void strip.offsetWidth; strip.classList.add("flash"); }
+    renderQueue(); decorateStrips();
+    if (!current && !busy) playNext();
+  }
+  const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+
+  /* ------------------------------------------------------------ credits / coins */
+  const dispCredits = $("#dispCredits"), dispQueue = $("#dispQueue");
+  function renderCredits() {
+    document.body.classList.toggle("coin-mode", !freePlay());
+    dispCredits.textContent = freePlay() ? "Free play" : `Credits ${credits}`;
+    renderLamps();
+  }
+  document.querySelectorAll(".coin").forEach((c) => c.addEventListener("click", () => {
+    const slot = document.querySelector(".slot").getBoundingClientRect(), r = c.getBoundingClientRect();
+    const fly = c.cloneNode(true); fly.classList.add("flying");
+    Object.assign(fly.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", display: "block" });
+    document.body.appendChild(fly);
+    requestAnimationFrame(() => { fly.style.transform = `translate(${slot.left + slot.width / 2 - r.left - r.width / 2}px, ${slot.top - r.top}px) rotateY(80deg) scale(.6)`; fly.style.opacity = "0"; });
+    setTimeout(() => { fly.remove(); SFX.coin(); credits += +c.dataset.coin; renderCredits(); say(`${credits} play${credits === 1 ? "" : "s"} — make your selection`, "good", 3000); }, 560);
+  }));
+
+  /* ------------------------------------------------------------ now playing + queue */
+  const nowTag = $("#nowTag"), nowTime = $("#nowTime"), nowCode = $("#nowCode"), nowPiece = $("#nowPiece"),
+        nowComposer = $("#nowComposer"), nowMeta = $("#nowMeta"), progress = $("#progress"), upnext = $("#upnext");
+  function renderQueue() {
+    dispQueue.textContent = `${queue.length} waiting`;
+    upnext.innerHTML = queue.length ? `Next: ${queue.slice(0, 3).map((t) => `<b>${t.code}</b> ${esc(lastName(t))}`).join(", ")}${queue.length > 3 ? ` +${queue.length - 3}` : ""}` : "";
+  }
+  function renderNow(t, tag) {
+    nowTag.textContent = tag; nowTag.classList.toggle("live", tag === "Now playing");
+    if (!t) {
+      nowCode.textContent = "♪";
+      nowPiece.textContent = document.body.classList.contains("attract") ? "Touch any title to play" : "Choose a selection";
+      nowComposer.textContent = "";
+      nowMeta.textContent = `${TRACKS.filter((x) => x.available).length} recordings from Duke Chapel`;
+      nowTime.textContent = ""; progress.style.width = "0";
+      return;
+    }
+    nowCode.textContent = t.code; nowPiece.textContent = t.piece; nowComposer.textContent = t.composer;
+    nowMeta.textContent = [t.artist, [t.album, t.year].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  }
+
+  /* ------------------------------------------------------------ record changer (mechanism window) */
+  const donut = $("#donut"), gripper = $("#gripper"), flydisc = $("#flydisc"), tt = $("#tt"), ttDisc = $("#ttDisc"), arm = $("#arm");
+  const LABELS = ["#c8202c", "#1f5fbf", "#e0a000", "#2f8a4f", "#9a2fbf", "#e05a1a"];
+  let donutRot = 0;
+  async function loadRecord(t, srcP) {
+    const lab = LABELS[t.index % LABELS.length];
+    flydisc.style.setProperty("--lab", lab); ttDisc.style.setProperty("--lab", lab);
+    changing = true;
+    donutRot += 140 + ((t.index * 37) % 200);           // the donut turns to the record
+    donut.style.setProperty("--rot", donutRot + "deg");
+    SFX.whirr(1.9);
+    await wait(1850);
+    gripper.classList.add("reach"); SFX.thunk();
+    await wait(450);
+    flydisc.classList.add("show");                       // the record is lifted out…
+    await wait(60);
+    flydisc.classList.add("down");                       // …and laid on the turntable
+    gripper.classList.remove("reach");
+    await wait(1000);
+    tt.classList.add("loaded", "spinning");
+    flydisc.classList.remove("show", "down");
+    const src = await srcP;                              // (the download is normally done by now)
+    arm.classList.add("on");
+    await wait(900);
+    SFX.crackle();
+    changing = false;
+    return src;
+  }
+  async function returnRecord() {
+    changing = true;
+    arm.classList.remove("on");
+    await wait(800);
+    tt.classList.remove("spinning");
+    flydisc.style.transition = "none";
+    flydisc.classList.add("show", "down");
+    tt.classList.remove("loaded");
+    void flydisc.offsetWidth; flydisc.style.transition = "";
+    flydisc.classList.remove("down");
+    gripper.classList.add("reach");
+    SFX.whirr(1.1);
+    await wait(1000);
+    flydisc.classList.remove("show"); gripper.classList.remove("reach");
+    SFX.thunk();
+    await wait(250);
+    changing = false;
+  }
+
+  /* ------------------------------------------------------------ playback sequence */
+  let fading = false, changing = false;
+  async function playNext() {
+    if (busy) return;
+    const t = queue.shift();
+    renderQueue();
+    if (!t) { current = null; renderNow(null, "Ready"); decorateStrips(); renderLamps(); return; }
+    busy = true; current = t; fading = false;
+    decorateStrips(); renderLamps(); renderNow(t, "Selecting record");
+    nowTime.textContent = ""; progress.style.width = "0";
+    exitAttract();
+    const srcP = sourceFor(t);
+    prefetch();
+    const src = await loadRecord(t, srcP);
+    if (!src) {
+      // MEGA is over its download limit (or unreachable) and there's no local copy: don't skip through the
+      // whole line one failure at a time; stop politely and let the visitor try again shortly.
+      say("The music library is busy — please try again in a few minutes", "bad", 8000);
+      queue.length = 0; renderQueue();
+      busy = false; await finishTrack(); return;
+    }
+    audio.src = src;
+    connectAnalyser();
+    if (ac && ac.state === "suspended") ac.resume().catch(() => {});
+    audio.volume = CFG.musicVolume;
+    try { await audio.play(); renderNow(t, "Now playing"); }
+    catch (e) {
+      console.error(e);
+      say(`Can't play ${t.code} — skipping`, "bad", 3000);
+      busy = false; await finishTrack(); return;
+    }
+    busy = false;
+  }
+  async function finishTrack() {
+    if (busy) return;
+    busy = true;
+    const t = current;
+    audio.pause();
+    renderNow(t, "Changing records");
+    progress.style.width = "100%";
+    await returnRecord();
+    audio.removeAttribute("src");
+    release(t);
+    current = null; busy = false;
+    decorateStrips(); renderLamps();
+    playNext();
+  }
+  function fadeOutThen(fn, secs = 3) {
+    if (fading) return; fading = true;
+    const start = audio.volume, t0 = performance.now();
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / (secs * 1000));
+      audio.volume = start * (1 - k);
+      if (k < 1) requestAnimationFrame(step); else fn();
+    };
+    step();
+  }
+  audio.addEventListener("timeupdate", () => {
+    if (!current || busy) return;
+    const dur = CFG.maxPlaySeconds > 0 ? Math.min(audio.duration || Infinity, CFG.maxPlaySeconds) : audio.duration;
+    progress.style.width = (isFinite(dur) ? Math.min(100, (audio.currentTime / dur) * 100) : 0) + "%";
+    nowTime.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+    if (CFG.maxPlaySeconds > 0 && audio.currentTime >= CFG.maxPlaySeconds - 3) fadeOutThen(finishTrack);
+  });
+  audio.addEventListener("ended", () => { if (current) finishTrack(); });
+  audio.addEventListener("error", () => {
+    if (!current || busy || !audio.getAttribute("src") || audio.src === SILENCE) return;
+    say(`${current.code} unavailable — skipping`, "bad", 3000);
+    console.error("Audio failed to load:", audio.src);
+    finishTrack();
+  });
+  // If the audio engine ever gets suspended mid-song (e.g. the OS sleeps the sound device), quietly wake it.
+  setInterval(() => { if (current && !busy && ac && ac.state === "suspended") ac.resume().catch(() => {}); }, 1000);
+
+  /* ------------------------------------------------------------ light show: rainbow rod, ribbon windows, glowing panels */
+  const BANDS = 16;
+  const bandLv = new Float32Array(BANDS);
+  const ROD_COLORS = ["#39ff6a", "#ffe23c", "#ff9a1e", "#ff3c3c", "#2aa8ff", "#ff5ad8", "#30e0ff", "#b6ff3c", "#ffffff"];
+  const rodEl = $("#rod"), rod = [];
+  for (let i = 0; i < 64; i++) {
+    const s = el("i");
+    s.style.setProperty("--c", ROD_COLORS[(i * 7 + (i % 3)) % ROD_COLORS.length]);
+    s.style.setProperty("--lv", 0);
+    rodEl.appendChild(s); rod.push({ s, lv: 0, band: Math.min(BANDS - 1, Math.floor((i / 64) * BANDS)) });
+  }
+  // orange-and-blue looping ribbons, drawn as two interlaced curly lines (prolate cycloids)
+  const NS = "http://www.w3.org/2000/svg";
+  function makeRibbons(svg, w, h, loops) {
+    const o = document.createElementNS(NS, "path"), b = document.createElementNS(NS, "path");
+    o.setAttribute("class", "o"); b.setAttribute("class", "b");
+    svg.appendChild(b); svg.appendChild(o);
+    return { o, b, w, h, loops };
+  }
+  function ribbonPath(r, phase, amp, flip) {
+    const { w, h, loops } = r, step = w / loops, a = step / (2 * Math.PI), bR = a * 1.9 * amp, cy = h / 2, dy = h * 0.36 * amp;
+    let d = "";
+    for (let i = 0; i <= loops * 24; i++) {
+      const t = (i / 24) * 2 * Math.PI + phase;
+      const x = a * (t - phase) - bR * Math.sin(t) * (flip ? -1 : 1) + bR * 0.2;
+      const y = cy + dy * Math.cos(t) * (flip ? -1 : 1);
+      d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return d;
+  }
+  const ribA = makeRibbons($("#ribbonsA"), 300, 70, 7), ribB = makeRibbons($("#ribbonsB"), 280, 96, 4);
+  const root = document.documentElement;
+  let freq = null, energy = 0, bass = 0, flow = 0;
+  const bandPk = new Float32Array(BANDS).fill(40);
+  function frame(now) {
+    const playing = current && !audio.paused && !busy;
+    const attract = document.body.classList.contains("attract");
+    if (playing && analyser) {
+      if (!freq) freq = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(freq);
+      const nyq = ac.sampleRate / 2, bins = freq.length;
+      let sum = 0;
+      for (let b = 0; b < BANDS; b++) {
+        const f0 = 50 * Math.pow(6000 / 50, b / BANDS), f1 = 50 * Math.pow(6000 / 50, (b + 1) / BANDS);
+        const i0 = Math.floor((f0 / nyq) * bins), i1 = Math.max(i0 + 1, Math.floor((f1 / nyq) * bins));
+        let m = 0; for (let i = i0; i < i1; i++) m = Math.max(m, freq[i]);
+        // each band is scaled against its own recent peak, so quiet bass/treble bands still dance
+        bandPk[b] = Math.max(m, bandPk[b] * 0.997, 40);
+        const v = Math.min(1, 0.18 + 0.82 * Math.max(0, (m / bandPk[b] - 0.45) / 0.55));
+        bandLv[b] += (v - bandLv[b]) * 0.35; sum += v;
+      }
+      energy += (sum / BANDS - energy) * 0.12;
+      bass += (bandLv[0] * 0.6 + bandLv[1] * 0.4 - bass) * 0.3;
+      for (const r of rod) r.lv += (bandLv[r.band] - r.lv) * 0.45;
+    } else {
+      rod.forEach((r, i) => {
+        let v;
+        if (changing) v = Math.max(0, Math.sin(now / 80 - i / 3)) ** 3;                      // fast chase
+        else if (playing) v = 0.35 + 0.35 * Math.sin(now / 350 - i / 5) * Math.sin(now / 1400 + i / 9);
+        else if (attract) v = 0.2 + 0.8 * Math.max(0, Math.sin(now / 600 - i / 6)) ** 2;      // slow travelling wave
+        else v = 0.55 + 0.15 * Math.sin(now / 1800 + i);                                       // softly lit, like the real rod
+        r.lv += (Math.max(0, v) - r.lv) * (changing ? 0.5 : 0.1);
+      });
+      energy += ((playing ? 0.4 : attract ? 0.3 : 0.1) - energy) * 0.04;
+      bass += ((playing ? 0.3 : 0) - bass) * 0.1;
+    }
+    for (const r of rod) r.s.style.setProperty("--lv", r.lv.toFixed(3));
+    // ribbons flow faster and swell with the music
+    flow += (playing ? 0.012 + energy * 0.05 : changing ? 0.06 : attract ? 0.012 : 0.004);
+    const amp = 0.75 + (playing ? bass * 0.35 : 0.1 * Math.sin(now / 1500));
+    ribA.o.setAttribute("d", ribbonPath(ribA, flow, amp, false)); ribA.b.setAttribute("d", ribbonPath(ribA, flow + Math.PI, amp, false));
+    ribB.o.setAttribute("d", ribbonPath(ribB, -flow, amp, true)); ribB.b.setAttribute("d", ribbonPath(ribB, -flow + Math.PI, amp, true));
+    root.style.setProperty("--energy", energy.toFixed(3));
+    root.style.setProperty("--bass", bass.toFixed(3));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+
+  /* ------------------------------------------------------------ attract mode */
+  function exitAttract() { if (document.body.classList.contains("attract")) { document.body.classList.remove("attract"); if (!current) renderNow(null, "Ready"); } }
+  document.addEventListener("pointerdown", () => { lastTouch = Date.now(); unlockAudio(); exitAttract(); }, true);
+  document.addEventListener("keydown", () => { lastTouch = Date.now(); unlockAudio(); }, true);
+  let attractTick = 0;
+  setInterval(() => {
+    const idle = (Date.now() - lastTouch) / 1000;
+    if (idle > CFG.attractAfterSeconds && !current && !busy && !queue.length && !document.body.classList.contains("attract")) {
+      document.body.classList.add("attract"); renderNow(null, "Ready");
+    }
+    if (document.body.classList.contains("attract") && ++attractTick % 8 === 0) showPage(page + 1, "next");
+  }, 1000);
+
+  /* ------------------------------------------------------------ staff panel (hold the nameplate) */
+  const admin = $("#admin"), logo = $("#logo");
+  let holdT = null;
+  logo.addEventListener("pointerdown", () => { logo.classList.add("holding"); holdT = setTimeout(openAdmin, CFG.adminHoldSeconds * 1000); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => logo.addEventListener(ev, () => { logo.classList.remove("holding"); clearTimeout(holdT); }));
+  function openAdmin() {
+    logo.classList.remove("holding");
+    $("#admVol").value = CFG.musicVolume; $("#admSfx").value = CFG.effectsVolume; $("#admMode").value = CFG.creditMode;
+    const ok = TRACKS.filter((t) => t.available).length;
+    const src = CFG.megaFolder ? "music from MEGA (local copy as backup)" : "music from the local audio folder";
+    $("#admStats").textContent = `${TRACKS.length} selections · ${ok} playable · ${TRACKS.length - ok} coming soon · ${src} · lights ${analyser ? "follow the music" : "simulated until the first song"}`;
+    admin.hidden = false;
+  }
+  $("#admVol").addEventListener("input", (e) => { CFG.musicVolume = +e.target.value; if (!fading) audio.volume = CFG.musicVolume; saveStaff(); });
+  $("#admSfx").addEventListener("input", (e) => { CFG.effectsVolume = +e.target.value; if (sfxGain) sfxGain.gain.value = CFG.effectsVolume; saveStaff(); });
+  $("#admMode").addEventListener("change", (e) => { CFG.creditMode = e.target.value; credits = 0; renderCredits(); say(idleHint()); saveStaff(); });
+  $("#admSkip").addEventListener("click", () => { admin.hidden = true; if (current && !busy) fadeOutThen(finishTrack, 1.5); });
+  $("#admClear").addEventListener("click", () => { admin.hidden = true; queue = []; renderQueue(); decorateStrips(); if (current && !busy) fadeOutThen(finishTrack, 1.5); });
+  $("#admFull").addEventListener("click", () => { document.documentElement.requestFullscreen?.(); admin.hidden = true; });
+  $("#admReload").addEventListener("click", () => location.reload());
+  $("#admClose").addEventListener("click", () => { admin.hidden = true; });
+
+  /* ------------------------------------------------------------ start */
+  renderCredits(); renderQueue(); renderNow(null, "Ready"); decorateStrips(); say(idleHint());
+  window.DukeBox = { choose, audio, get audioState() { return ac && ac.state; }, get queue() { return queue; }, get current() { return current; }, get analysing() { return !!analyser; } }; // for testing
+})();

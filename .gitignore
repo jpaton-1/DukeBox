@@ -1,0 +1,8 @@
+# Audio is hosted on MEGA (and kept on the exhibit Mac), not in git: 7.8 GB in all
+/Audio Files/
+/app/audio/
+
+# Local tools and system files
+/.claude/
+.DS_Store
+__pycache__/

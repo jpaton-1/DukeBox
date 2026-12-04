@@ -1,0 +1,87 @@
+# DukeBox
+
+A jukebox web app for the Flentrop at 50 exhibit, modelled on the Wurlitzer 3700 "Americana" (1972–73): navy sparkle cabinet, turquoise ribbed panels, the black selector plate with its light rod and yellow buttons, the slanted glass title deck with pastel strips in chevron columns, and "Record playing" in the centre. A window below the nameplate shows the record changer at work. It's a plain static website: no build step, no database, no server code. The same folder can go on the web for anyone to use, or run on the exhibit MacBook with no internet.
+
+## Put it on the web, with the music on MEGA
+
+1. **Upload the music.** Drag everything inside `app/audio/` (the 151 `rec….m4a` files, 1.3 GB) into the shared MEGA folder **DukeBox**. Keep the file names as they are.
+2. **The link is already in `config.js`:** `megaFolder: "https://mega.nz/folder/RUVmkDrK#GVZrTJRLT-wM6_djSbDa0A"`. If you ever share a different folder, paste its link there. A *file request* link won't work, because it only accepts uploads.
+3. **Publish the site.** Upload the `app` folder *without* the `audio/` subfolder to any static web host, such as Netlify (drag and drop the folder), GitHub Pages, or a Duke web space. `index.html` is the page.
+
+How it plays: each visitor's browser downloads the chosen track from MEGA and decrypts it on the spot. This happens while the record-changer sequence runs, and the next two songs in line download in the background. Any track that isn't on MEGA plays from the local `audio/` folder if that folder is there. The MEGA client code is bundled in `js/vendor/megajs.js` (MIT license), so the site doesn't depend on anyone else's CDN.
+
+Things to know about MEGA:
+- **Transfer limits.** MEGA limits how much people without a MEGA account can download. The limit is counted per visitor's internet connection (their IP address), not against your account, so visitors don't share one allowance. MEGA doesn't publish the number and changes it with load; it's usually several gigabytes every few hours. A track averages 8.5 MB, so a visitor can normally play hundreds before hitting it. Places where many people share one connection (a campus or office network) can hit it sooner.
+- **What happens at the limit.** If a download is refused or stalls for 60 seconds, the jukebox leaves MEGA alone for 10 minutes. If the site also has the `audio/` folder, it plays from there instead. If not, it stops the line and shows "The music library is busy — please try again in a few minutes", rather than skipping through every song.
+- **The exhibit Mac never uses MEGA.** When it runs from `Start DukeBox.command` it plays the copies in `audio/` (setting `kioskUsesLocalAudio` in `config.js`), so the exhibit can't hit the limit and keeps working without internet.
+- **For heavy public use,** host `audio/` on an ordinary file host or CDN, either alongside MEGA (upload `audio/` with the site so it's the fallback) or instead of it (set `audioBase` to that address and leave `megaFolder` empty).
+- **Who can listen.** Anyone with the site can get the music. That fits wide distribution, since you hold the rights.
+- **Adding audio later.** Upload new `.m4a` files into the same MEGA folder. The link doesn't change.
+
+## Run it on the exhibit Mac (no internet needed)
+
+Double-click **`Start DukeBox.command`**. It starts a small local server and opens the jukebox full screen in Google Chrome (kiosk mode).
+
+- To quit, press **Cmd+Q** in Chrome, then close the Terminal window.
+- The first time you start it, macOS may block the file. If it does, right-click it, choose **Open**, and confirm.
+- Without Chrome it opens in Safari. Use View → Enter Full Screen.
+
+## How visitors use it
+
+- Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
+- The deck shows two pages: **A–K** and **L–S**. Switch with the two buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page.
+- Picks wait in line (up to 12). The lamps in the small window right of the plate show **Make selection**, **Selection made** (flashes when a pick is accepted) and **Record playing**.
+- When a record changes, the light rod chases and the motor whirrs while the record carousel turns, the gripper lifts the disc onto the turntable, and the tone arm swings over. While music plays, the rod's segments follow the music like a spectrum meter, and the coloured ribbons in the two windows flow and swell with it.
+- **Sound starts with the tap that picks a song.** No extra "tap to start" is needed. On the exhibit Mac, the launcher runs Chrome with autoplay allowed, so sound never waits on a gesture there at all.
+- When nobody has touched it for 45 seconds, it goes into attract mode: chasing lights, "Touch any title to play", and pages flipping on their own.
+
+## Staff panel
+
+**Hold the DukeBox nameplate (lower left) for 3 seconds.** From there you can:
+
+- set the music and effects volume
+- switch between free play and coin play (pretend dimes and quarters)
+- skip the current song
+- stop the music and clear the line
+- go full screen
+
+Settings you change here are remembered on this Mac.
+
+## Settings
+
+Edit `config.js`. It covers the line length, a time limit for long pieces (`maxPlaySeconds`), the attract delay, hiding the mouse pointer, and so on.
+
+## When the missing recordings arrive
+
+The 13 titles marked "Coming soon" already have their selection codes.
+
+1. Add the audio to Airtable. Then either ask Claude to re-pull the base, or put the files in `../Audio Files/` and update `data/airtable-export.json` with each record's file name.
+2. Run:
+   ```
+   python3 app/tools/update_library.py
+   ```
+   This converts any new audio into `audio/` (it needs ffmpeg: `brew install ffmpeg`) and rebuilds `data/tracks.js`.
+3. If you use MEGA, upload the new `.m4a` files from `audio/` to the MEGA folder, then publish the updated `data/tracks.js`.
+
+Selection codes go in Airtable order. Adding new *records*, not just audio, will shift the codes after them.
+
+## Running a kiosk Mac
+
+- **System Settings → Lock Screen / Displays:** never turn off the display and never require a password.
+- **Focus:** turn on Do Not Disturb so notifications don't pop up.
+- **Login Items:** add `Start DukeBox.command` so the jukebox comes back after a restart.
+- **Touchscreen:** set `hideCursor: true` in `config.js`.
+
+## Files
+
+| Path | What |
+|---|---|
+| `index.html`, `css/`, `js/` | the jukebox |
+| `config.js` | settings |
+| `audio/` | browser-ready AAC copies, 256 kbps, one per Airtable record (`<record id>.m4a`) |
+| `data/tracks.js` | the music library (generated) |
+| `data/airtable-export.json` | the Airtable data it was built from |
+| `tools/` | library updater and local server (not needed on the web) |
+| `js/vendor/megajs.js` | MEGA download and decrypt library (MIT) |
+
+The original full-quality files are untouched in `../Audio Files/`.
