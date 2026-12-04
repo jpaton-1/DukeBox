@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   filter: brightness(calc(.9 + var(--energy) * .3)) saturate(calc(1 + var(--energy) * .25));
 }
 .upper { top: 22px; height: 146px; }
-.lower { top: 890px; height: 118px; }
+.lower { top: 848px; height: 160px; }
 
 /* ---------- Black selector plate (stepped) ---------- */
 .plate {
@@ -108,7 +108,7 @@ body.coin-mode .coinbox { display: flex; }
 
 /* ---------- Glass title deck in a gold frame ---------- */
 .deck {
-  position: absolute; left: 14px; right: 14px; top: 180px; height: 696px; border-radius: 10px; padding: 11px;
+  position: absolute; left: 14px; right: 14px; top: 180px; height: 654px; border-radius: 10px; padding: 11px;
   background: var(--gold-grad);
   box-shadow: 0 12px 24px rgba(0,0,0,.6), 0 0 0 2px #1a0f06;
 }
@@ -225,7 +225,7 @@ body.attract .pl-piece { animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { text-shadow: 0 0 12px rgba(140,190,255,.9); } }
 
 /* ---------- Lower panel: chrome script nameplate + mechanism window ---------- */
-.nameplate { position: absolute; left: 70px; top: 20px; cursor: default; }
+.nameplate { position: absolute; left: 70px; top: 40px; cursor: default; }
 .script {
   font-family: "DB Script", "Snell Roundhand", "Brush Script MT", cursive; font-size: 72px; line-height: 1; font-weight: 700; font-style: italic;
   background: linear-gradient(180deg, #fff6d0 0%, #f0cc6a 30%, #9a6e16 52%, #fbe39a 70%, #c08f2a 100%);
@@ -236,56 +236,55 @@ body.attract .pl-piece { animation: breathe 2.4s ease-in-out infinite; }
 
 
 .mech {
-  position: absolute; right: 22px; top: 8px; width: 820px; height: 102px; border-radius: 6px; padding: 5px;
+  position: absolute; right: 22px; top: 8px; width: 1000px; height: 144px; border-radius: 6px; padding: 5px;
   background: var(--gold-grad);
   box-shadow: 0 4px 12px rgba(0,20,40,.5);
 }
 .mech-in {
   position: relative; height: 100%; border-radius: 3px; overflow: hidden;
-  background: radial-gradient(ellipse 70% 120% at 45% 40%, #e8dcae, #b8a874 60%, #6f6545);
-  box-shadow: inset 0 0 0 2px #333, inset 0 8px 18px rgba(0,0,0,.5);
+  background: radial-gradient(ellipse 70% 130% at 40% 30%, #f3e8c4, #cbb985 55%, #7d6f48);
+  box-shadow: inset 0 0 0 2px #333, inset 0 8px 18px rgba(0,0,0,.45);
+  perspective: 1100px; perspective-origin: 50% 30%;
 }
 .mech-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(170deg, rgba(255,255,255,.25), transparent 30% 80%, rgba(255,255,255,.08)); }
 .mech-label { position: absolute; right: 10px; bottom: 6px; font-family: "DB Strip", sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(40,30,10,.6); }
 
-/* the "donut": 100 records standing on edge in a ring, seen from above at an angle */
-.donut-wrap { position: absolute; left: 34px; top: -67px; width: 240px; height: 240px; transform: scaleY(.46); }
-.donut {
-  position: absolute; inset: 0; border-radius: 50%;
+/* The changer is a real 3D scene drawn on a tilted floor (floor units are pixels at the record's scale).
+   Records are 56px across everywhere: standing in the ring, being carried, and lying on the turntable. */
+.floor {
+  position: absolute; left: 0; top: -84px; width: 990px; height: 340px;
+  transform-style: preserve-3d; transform: rotateX(64deg); transform-origin: 50% 50%;
+}
+.floor * { transform-style: preserve-3d; }
+.rec {
+  position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 50%;
   background:
-    repeating-conic-gradient(from 0deg, #0e0e0e 0 1.5deg, #f1ead3 1.5deg 1.9deg, #151515 1.9deg 3.3deg, #2a2a2a 3.3deg 3.6deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 38%, #000 39% 49.5%, transparent 50%);
-  mask: radial-gradient(circle, transparent 0 38%, #000 39% 49.5%, transparent 50%);
-  transform: rotate(var(--rot, 0deg)); transition: transform 1.8s cubic-bezier(.45,.05,.3,1);
+    radial-gradient(circle, #f4f4f4 0 3%, var(--lab, #00539B) 3.5% 30%, #070707 31% 34%, transparent 34.5%),
+    repeating-radial-gradient(circle, #0d0d0d 0 1px, #2a2a2a 1.4px 2.2px);
+  box-shadow: inset 0 0 0 1px #000;
 }
-.donut-hub { position: absolute; inset: 27%; border-radius: 50%; background: radial-gradient(circle, #f0e6c4, #bfb184); box-shadow: inset 0 0 0 3px rgba(0,0,0,.15); }
-.gripper { position: absolute; left: 270px; top: 39px; width: 70px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #fbf3d3, #c9b778); box-shadow: 0 2px 3px rgba(0,0,0,.4); transform-origin: 0 50%; transform: rotate(0deg); transition: transform .6s ease-in-out; }
-.gripper.reach { transform: rotate(-12deg) translateX(-14px); }
-
-.tt-wrap { position: absolute; left: 420px; top: -41px; width: 180px; height: 180px; transform: scaleY(.46); }
-.tt-base { position: absolute; inset: -8px; border-radius: 50%; background: radial-gradient(circle, #d9d2b8, #9e9374); box-shadow: 0 6px 8px rgba(0,0,0,.4); }
-.tt { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, #c7c7c7 0 6%, #2a2a2a 7% 100%); box-shadow: 0 0 0 4px #8d8d8d; }
-.tt-disc {
-  position: absolute; inset: 4px; border-radius: 50%; opacity: 0; transition: opacity .2s;
-  background: radial-gradient(circle, #ddd 0 4%, var(--lab, #c33) 4.5% 30%, #111 31%), repeating-radial-gradient(circle, #141414 0 1.5px, #262626 2px 3px);
-  animation: spin 1.333s linear infinite; animation-play-state: paused;
-}
-.tt-disc i { position: absolute; left: 50%; top: 20%; width: 3px; height: 12%; background: rgba(255,255,255,.7); }
-.tt.loaded .tt-disc { opacity: 1; }
-.tt.spinning .tt-disc { animation-play-state: running; }
-
-.arm { position: absolute; left: 640px; top: 3px; width: 0; height: 0; transform: rotate(-6deg); transition: transform .9s cubic-bezier(.5,0,.3,1); }
-.arm::before { content: ""; position: absolute; left: -14px; top: -6px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #9a9a9a 55%, #4a4a4a); }
-.arm i { position: absolute; left: -4px; top: 6px; width: 8px; height: 74px; border-radius: 4px; background: linear-gradient(90deg, #8a8a8a, #fafafa 45%, #8a8a8a); transform-origin: 50% 0; transform: rotate(32deg); box-shadow: 2px 3px 4px rgba(0,0,0,.4); }
-.arm.on { transform: rotate(26deg); }
-
-.flydisc {
-  position: absolute; left: 250px; top: 31px; width: 64px; height: 30px; border-radius: 50%; opacity: 0;
-  background: radial-gradient(ellipse, #ddd 0 4%, var(--lab, #c33) 5% 30%, #111 31%);
-  transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .15s, width 1s, height 1s;
-}
-.flydisc.show { opacity: 1; }
-.flydisc.down { transform: translate(196px, 10px); width: 140px; height: 64px; }
+.rec.out { visibility: hidden; }
+.donut-rim { position: absolute; left: 202px; top: 72px; width: 196px; height: 196px; border-radius: 50%; background: radial-gradient(circle, transparent 0 34%, #2c2418 35% 48%, #8c7a4f 49% 50%, transparent 50.5%); }
+.carousel { position: absolute; left: 300px; top: 170px; width: 0; height: 0; transform: rotateZ(var(--rot, 0deg)); transition: transform 1.9s cubic-bezier(.45,.05,.3,1); }
+.donut-hub { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; transform: translateZ(2px); background: radial-gradient(circle, #fff6d6 0 8%, #e9d9a5 9% 60%, #b9a36a); box-shadow: inset 0 0 0 3px rgba(0,0,0,.15); }
+.plinth { position: absolute; left: 600px; top: 100px; width: 230px; height: 140px; border-radius: 10px; background: linear-gradient(135deg, #e9dcb0, #c4b27a); box-shadow: inset 0 0 0 2px rgba(0,0,0,.18); }
+.platter { position: absolute; left: 654px; top: 134px; width: 72px; height: 72px; border-radius: 50%; transform: translateZ(6px); background: radial-gradient(circle, #ddd 0 5%, #9a9a9a 6% 100%); box-shadow: 0 0 0 2px #6f6f6f; }
+.mat { position: absolute; inset: 3px; border-radius: 50%; background: #1d1d1d; transform: translateZ(1px); }
+.ttrec { position: absolute; inset: 5px; width: auto; height: auto; left: 5px; top: 5px; border-radius: 50%; opacity: 0;
+  background:
+    radial-gradient(circle, #f4f4f4 0 3%, var(--lab, #00539B) 3.5% 30%, #070707 31% 34%, transparent 34.5%),
+    repeating-radial-gradient(circle, #0d0d0d 0 1px, #2a2a2a 1.4px 2.2px);
+  animation: spin 1.333s linear infinite; animation-play-state: paused; }
+.ttrec i { position: absolute; left: 50%; top: 22%; width: 2px; height: 10%; margin-left: -1px; background: rgba(255,255,255,.85); }
+.ttrec.on { opacity: 1; }
+.ttrec.spin { animation-play-state: running; }
+.tonearm { position: absolute; left: 758px; top: 120px; width: 0; height: 0; transform: translateZ(16px) rotateZ(-6deg); transition: transform .9s cubic-bezier(.5,0,.3,1); }
+.tonearm.on { transform: translateZ(16px) rotateZ(40deg); }
+.tonearm::before { content: ""; position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6d0, var(--gold) 55%, var(--gold-lo)); }
+.tonearm i { position: absolute; left: -3px; top: 0; width: 6px; height: 64px; border-radius: 3px; background: linear-gradient(90deg, #8a8a8a, #fafafa 45%, #8a8a8a); }
+.tonearm i::after { content: ""; position: absolute; left: -3px; bottom: -6px; width: 12px; height: 12px; border-radius: 2px; background: #222; }
+.carrier { visibility: hidden; }
+.carrier.show { visibility: visible; }
 
 /* ---------- Wood band + black base ---------- */
 .woodband {

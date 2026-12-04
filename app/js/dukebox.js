@@ -437,29 +437,54 @@
     nowMeta.textContent = [t.artist, [t.album, t.year].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
   }
 
-  /* ------------------------------------------------------------ record changer (mechanism window) */
-  const donut = $("#donut"), gripper = $("#gripper"), flydisc = $("#flydisc"), tt = $("#tt"), ttDisc = $("#ttDisc"), arm = $("#arm");
-  const LABELS = ["#00539B", "#012169"];   // Duke Royal Blue and Navy record labels
-  let donutRot = 0;
+  /* ------------------------------------------------------------ record changer (mechanism window)
+     A ring of records stands on edge (the "donut"). To play a song the ring turns until that record faces
+     the turntable; the record is pulled out, turned flat as it is carried across, and set on the platter;
+     then the tone arm swings in. Afterwards the same path is run in reverse. Everything is in one CSS 3D
+     scene (.floor), so the record keeps its true size at every step. */
+  const carousel = $("#carousel"), carrier = $("#carrier"), ttRec = $("#ttRec"), tonearm = $("#tonearm");
+  const SLOTS = 48, STEP = 360 / SLOTS, RING = 66, HALF = 28;   // ring radius and record radius, floor px
+  const CX = 300, CY = 170, TX = 690, TY = 170;                  // ring centre and turntable centre
+  const LABELS = ["#00539B", "#012169", "#f3efe2"];               // Duke Royal Blue, Navy, and cream labels
+  const ringRecs = [];
+  for (let i = 0; i < SLOTS; i++) {
+    const r = el("div", "rec");
+    r.style.setProperty("--lab", LABELS[i % LABELS.length]);
+    r.style.transform = `rotateZ(${i * STEP}deg) translateY(${RING}px) translateZ(${HALF}px) rotateY(90deg)`;
+    carousel.appendChild(r); ringRecs.push(r);
+  }
+  const pose = (x, y, z, ry) => `translate3d(${x}px, ${y}px, ${z}px) rotateZ(-90deg) rotateY(${ry}deg)`;
+  const PICK = pose(CX + RING, CY, HALF, 90);          // standing in the ring, facing the turntable
+  const OUT = pose(CX + RING + 50, CY, HALF + 6, 90);  // pulled out of the ring
+  const ABOVE = pose(TX, TY, 46, 0);                   // flat, above the platter
+  const ON = pose(TX, TY, 9, 0);                       // resting on the platter
+  function carry(to, ms) {
+    carrier.style.transition = ms ? `transform ${ms}ms cubic-bezier(.45,.05,.35,1)` : "none";
+    carrier.style.transform = to;
+    if (!ms) { void carrier.offsetWidth; return Promise.resolve(); }
+    return wait(ms);
+  }
+  let ringRot = 0, slotPlaying = -1;
   async function loadRecord(t, srcP) {
-    const lab = LABELS[t.index % LABELS.length];
-    flydisc.style.setProperty("--lab", lab); ttDisc.style.setProperty("--lab", lab);
     changing = true;
-    donutRot += 140 + ((t.index * 37) % 200);           // the donut turns to the record
-    donut.style.setProperty("--rot", donutRot + "deg");
+    const i = t.index % SLOTS, lab = ringRecs[i].style.getPropertyValue("--lab");
+    carrier.style.setProperty("--lab", lab); ttRec.style.setProperty("--lab", lab);
+    // turn the ring (always forward, at least a third of a turn) until record i faces the turntable
+    let target = -90 - i * STEP;
+    while (target < ringRot + 120) target += 360;
+    ringRot = target; carousel.style.setProperty("--rot", ringRot + "deg");
     SFX.whirr(1.9);
-    await wait(1850);
-    gripper.classList.add("reach"); SFX.thunk();
-    await wait(450);
-    flydisc.classList.add("show");                       // the record is lifted out…
-    await wait(60);
-    flydisc.classList.add("down");                       // …and laid on the turntable
-    gripper.classList.remove("reach");
-    await wait(1000);
-    tt.classList.add("loaded", "spinning");
-    flydisc.classList.remove("show", "down");
+    await wait(1950);
+    ringRecs[i].classList.add("out"); slotPlaying = i;
+    await carry(PICK, 0); carrier.classList.add("show");
+    SFX.thunk();
+    await carry(OUT, 450);                               // pulled out…
+    await carry(ABOVE, 1000);                            // …turned flat and carried across…
+    await carry(ON, 320);                                // …and set down
+    SFX.thunk();
+    carrier.classList.remove("show"); ttRec.classList.add("on", "spin");
     const src = await srcP;                              // (the download is normally done by now)
-    arm.classList.add("on");
+    tonearm.classList.add("on");
     await wait(900);
     SFX.crackle();
     changing = false;
@@ -467,20 +492,18 @@
   }
   async function returnRecord() {
     changing = true;
-    arm.classList.remove("on");
+    tonearm.classList.remove("on");
     await wait(800);
-    tt.classList.remove("spinning");
-    flydisc.style.transition = "none";
-    flydisc.classList.add("show", "down");
-    tt.classList.remove("loaded");
-    void flydisc.offsetWidth; flydisc.style.transition = "";
-    flydisc.classList.remove("down");
-    gripper.classList.add("reach");
-    SFX.whirr(1.1);
-    await wait(1000);
-    flydisc.classList.remove("show"); gripper.classList.remove("reach");
+    ttRec.classList.remove("spin");
+    await carry(ON, 0); carrier.classList.add("show"); ttRec.classList.remove("on");
+    SFX.whirr(1.8);
+    await carry(ABOVE, 320);
+    await carry(OUT, 1000);
+    await carry(PICK, 450);
+    if (slotPlaying >= 0) ringRecs[slotPlaying].classList.remove("out");
+    carrier.classList.remove("show"); slotPlaying = -1;
     SFX.thunk();
-    await wait(250);
+    await wait(200);
     changing = false;
   }
 

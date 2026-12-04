@@ -62,14 +62,16 @@
       <div class="nameplate" id="logo" title="Hold for staff panel"><span class="script">DukeBox</span></div>
       <div class="mech" aria-hidden="true">
         <div class="mech-in">
-          <div class="donut-wrap"><div class="donut" id="donut"></div><div class="donut-hub"></div></div>
-          <div class="gripper" id="gripper"></div>
-          <div class="tt-wrap">
-            <div class="tt-base"></div>
-            <div class="tt" id="tt"><div class="tt-disc" id="ttDisc"><i></i></div></div>
+          <!-- one 3D scene, one scale: the record ring ("donut"), the turntable, the tone arm and the
+               record being carried between them are all the same size and seen from the same angle -->
+          <div class="floor" id="floor">
+            <div class="donut-rim"></div>
+            <div class="carousel" id="carousel"><div class="donut-hub"></div></div>
+            <div class="plinth"></div>
+            <div class="platter"><div class="mat"><div class="ttrec" id="ttRec"><i></i></div></div></div>
+            <div class="tonearm" id="tonearm"><i></i></div>
+            <div class="rec carrier" id="carrier"></div>
           </div>
-          <div class="arm" id="arm"><i></i></div>
-          <div class="flydisc" id="flydisc"></div>
           <div class="mech-label">Record changer</div>
         </div>
       </div>
