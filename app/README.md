@@ -31,6 +31,7 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 - Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
 - The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
 - The record playing now (code, title, composer, recording, time left) shows in the bottom panel, next to the record-changer window.
+- Every pick drops a coin: a dime pops up from the chosen title, arcs over and clinks into the coin slot at the end of the buttons. Play is always free.
 - Picks wait in line (up to 12). The whole line shows under "Up next" in the centre column, in order, and scrolls with a finger when it is long. Tapping a song there shows where it is on the deck. Messages such as "B7 selected · 2nd in line" appear at the top of the centre column. There's no chime when a song is added.
 - When a record changes, the light rod chases and the motor whirrs while the ring of records turns until the chosen record faces the turntable; the record slides out, turns flat as it is carried across, lands on the platter and starts spinning, and the tone arm swings in. When the song ends the record goes back into its slot the same way. The record is drawn at the same size throughout (it's one 3D scene). While music plays, the rod's segments follow the music like a spectrum meter.
 - **Sound starts with the tap that picks a song.** No extra "tap to start" is needed. On the exhibit Mac, the launcher runs Chrome with autoplay allowed, so sound never waits on a gesture there at all.
@@ -42,7 +43,6 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 **Hold the gold DukeBox nameplate (lower left) for 3 seconds.** From there you can:
 
 - set the music and effects volume
-- switch between free play and coin play (pretend dimes and quarters appear at the right end of the buttons)
 - skip the current song
 - stop the music and clear the line
 - go full screen

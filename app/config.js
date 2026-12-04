@@ -14,9 +14,6 @@ window.DUKEBOX_CONFIG = {
   // downloading from MEGA, so the exhibit never touches MEGA's download limit. The web version uses MEGA.
   kioskUsesLocalAudio: true,
 
-  // "free"  = visitors just pick songs.
-  // "coin"  = visitors tap a pretend dime (1 play) or quarter (3 plays) first, 1974 pricing.
-  creditMode: "free",
 
   lettersPerPage: 4,             // letter columns shown at once; fewer = larger type (4 suits older visitors)
   maxQueue: 12,                  // most songs waiting in line at once

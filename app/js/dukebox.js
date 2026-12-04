@@ -3,14 +3,14 @@
   "use strict";
 
   const CFG = Object.assign({
-    megaFolder: "", audioBase: "audio/", audioExt: ".m4a", creditMode: "free", maxQueue: 12, maxPlaySeconds: 0,
+    megaFolder: "", audioBase: "audio/", audioExt: ".m4a", maxQueue: 12, maxPlaySeconds: 0,
     attractAfterSeconds: 45, clearSelectionAfterSeconds: 8, musicVolume: 0.9, effectsVolume: 0.35,
     adminHoldSeconds: 3, hideCursor: false
   }, window.DUKEBOX_CONFIG || {});
   // Staff-panel changes survive a reload on this machine.
   try { Object.assign(CFG, JSON.parse(localStorage.getItem("dukebox.staff") || "{}")); } catch (e) {}
   const saveStaff = () => localStorage.setItem("dukebox.staff", JSON.stringify({
-    musicVolume: CFG.musicVolume, effectsVolume: CFG.effectsVolume, creditMode: CFG.creditMode }));
+    musicVolume: CFG.musicVolume, effectsVolume: CFG.effectsVolume }));
 
   const TRACKS = window.DUKEBOX_TRACKS || [];
   const LETTERS = "ABCDEFGHJKLMNPQRSTUV".split("");
@@ -217,11 +217,9 @@
   let queue = [];
   let current = null;
   let busy = false;
-  let credits = 0;
   let pendingLetter = null, pendingTimer = null;
   let page = 0;
   let lastTouch = Date.now();
-  const freePlay = () => CFG.creditMode !== "coin";
 
   /* ------------------------------------------------------------ title deck: a few letter columns per page, in large type */
   const usedLetters = LETTERS.slice(0, Math.ceil(TRACKS.length / 10));
@@ -330,7 +328,7 @@
     clearTimeout(msgTimer);
     if (hold) msgTimer = setTimeout(() => say(idleHint()), hold);
   }
-  const idleHint = () => (freePlay() || credits > 0 ? "Press a letter, then a number" : "Insert a coin to play");
+  const idleHint = () => "Press a letter, then a number";
   // the pressed buttons stay lit, as on the machine
   const lightKey = (id, on) => keyEls[id] && keyEls[id].classList.toggle("lit", on);
   let selLit = [];
@@ -379,10 +377,10 @@
     const qi = queue.findIndex((q) => q.code === code);
     if (qi >= 0) return reject(`${code} already in line (#${qi + 1})`);
     if (queue.length >= CFG.maxQueue) return reject("Line is full — please wait");
-    if (!freePlay()) { if (credits <= 0) return reject("Insert a coin first"); credits--; renderCredits(); }
     queue.push(t);
     prefetch();
     flashMade();
+    dropCoin(strip);
     const ahead = queue.length - (current || busy ? 0 : 1);
     say(ahead > 0 ? `${code} selected · ${ordinal(ahead)} in line` : `${code} selected · coming up`, "good", 3200);
     if (strip) { strip.classList.remove("flash"); void strip.offsetWidth; strip.classList.add("flash"); }
@@ -391,21 +389,35 @@
   }
   const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 
-  /* ------------------------------------------------------------ credits / coins */
-  const dispCredits = $("#dispCredits");
-  function renderCredits() {
-    document.body.classList.toggle("coin-mode", !freePlay());
-    dispCredits.textContent = `Plays: ${credits}`;
-    renderLamps();
+  /* ------------------------------------------------------------ a coin for every pick
+     Free play, but each accepted pick drops a coin: it pops up from the chosen title, arcs over to the coin
+     slot at the end of the buttons, turns edge-on and drops in with a clink. */
+  const coinSlot = $("#coinSlot");
+  function dropCoin(fromEl) {
+    const stageScale = $("#stage").getBoundingClientRect().width / 1920;
+    const size = 54 * stageScale;
+    const from = (fromEl || $("#rackWindow")).getBoundingClientRect(), slot = coinSlot.querySelector(".slot").getBoundingClientRect();
+    const x0 = from.left + from.width / 2 - size / 2, y0 = from.top + from.height / 2 - size / 2;
+    // end just above the slot, so the coin's lower edge sits on the slot line, then sink into it
+    const dx = slot.left + slot.width / 2 - size / 2 - x0, dy = slot.top + slot.height / 2 - size * 0.95 - y0;
+    const c = el("div", "flycoin", "10¢");
+    Object.assign(c.style, { left: x0 + "px", top: y0 + "px", width: size + "px", height: size + "px", fontSize: size * 0.3 + "px" });
+    document.body.appendChild(c);
+    const lift = -70 * stageScale;                     // a gentle arc, kept on screen
+    const T = (x, y, sc, ry) => `translate(${x}px, ${y}px) scale(${sc}) rotateY(${ry}deg)`;
+    const anim = c.animate([
+      { transform: T(0, 0, 0.3, 0), opacity: 0, clipPath: "inset(0 0 0% 0)" },
+      { transform: T(0, -34 * stageScale, 1.1, 0), opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.12 },
+      { transform: T(dx * 0.5, dy * 0.5 + lift, 1, 22), opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.5 },
+      { transform: T(dx, dy, 0.92, 0), opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.78 },
+      { transform: T(dx, dy, 0.92, 60), opacity: 1, clipPath: "inset(0 0 0% 0)", offset: 0.86 },
+      { transform: T(dx, dy + size * 0.95, 0.92, 60), opacity: 1, clipPath: "inset(0 0 100% 0)" },
+    ], { duration: 1100, easing: "ease-in-out", fill: "forwards" });
+    anim.finished.then(() => {
+      c.remove(); SFX.coin();
+      coinSlot.classList.remove("clink"); void coinSlot.offsetWidth; coinSlot.classList.add("clink");
+    });
   }
-  document.querySelectorAll(".coin").forEach((c) => c.addEventListener("click", () => {
-    const slot = document.querySelector(".slot").getBoundingClientRect(), r = c.getBoundingClientRect();
-    const fly = c.cloneNode(true); fly.classList.add("flying");
-    Object.assign(fly.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", display: "block" });
-    document.body.appendChild(fly);
-    requestAnimationFrame(() => { fly.style.transform = `translate(${slot.left + slot.width / 2 - r.left - r.width / 2}px, ${slot.top - r.top}px) rotateY(80deg) scale(.6)`; fly.style.opacity = "0"; });
-    setTimeout(() => { fly.remove(); SFX.coin(); credits += +c.dataset.coin; renderCredits(); say(`${credits} play${credits === 1 ? "" : "s"} — make your selection`, "good", 3000); }, 560);
-  }));
 
   /* ------------------------------------------------------------ now playing + queue */
   const nowTag = $("#nowTag"), nowTime = $("#nowTime"), nowCode = $("#nowCode"), nowPiece = $("#nowPiece"),
@@ -661,7 +673,7 @@
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => logo.addEventListener(ev, () => { logo.classList.remove("holding"); clearTimeout(holdT); }));
   function openAdmin() {
     logo.classList.remove("holding");
-    $("#admVol").value = CFG.musicVolume; $("#admSfx").value = CFG.effectsVolume; $("#admMode").value = CFG.creditMode;
+    $("#admVol").value = CFG.musicVolume; $("#admSfx").value = CFG.effectsVolume;
     const ok = TRACKS.filter((t) => t.available).length;
     const src = CFG.megaFolder ? "music from MEGA (local copy as backup)" : "music from the local audio folder";
     $("#admStats").textContent = `${TRACKS.length} selections · ${ok} playable · ${TRACKS.length - ok} coming soon · ${src} · lights ${analyser ? "follow the music" : "simulated until the first song"}`;
@@ -669,7 +681,6 @@
   }
   $("#admVol").addEventListener("input", (e) => { CFG.musicVolume = +e.target.value; if (!fading) audio.volume = CFG.musicVolume; saveStaff(); });
   $("#admSfx").addEventListener("input", (e) => { CFG.effectsVolume = +e.target.value; if (sfxGain) sfxGain.gain.value = CFG.effectsVolume; saveStaff(); });
-  $("#admMode").addEventListener("change", (e) => { CFG.creditMode = e.target.value; credits = 0; renderCredits(); say(idleHint()); saveStaff(); });
   $("#admSkip").addEventListener("click", () => { admin.hidden = true; if (current && !busy) fadeOutThen(finishTrack, 1.5); });
   $("#admClear").addEventListener("click", () => { admin.hidden = true; queue = []; renderQueue(); decorateStrips(); if (current && !busy) fadeOutThen(finishTrack, 1.5); });
   $("#admFull").addEventListener("click", () => { document.documentElement.requestFullscreen?.(); admin.hidden = true; });
@@ -677,6 +688,6 @@
   $("#admClose").addEventListener("click", () => { admin.hidden = true; });
 
   /* ------------------------------------------------------------ start */
-  renderCredits(); renderQueue(); renderNow(null, "Ready"); decorateStrips(); say(idleHint());
+  renderQueue(); renderNow(null, "Ready"); decorateStrips(); say(idleHint());
   window.DukeBox = { choose, audio, get audioState() { return ac && ac.state; }, get queue() { return queue; }, get current() { return current; }, get analysing() { return !!analyser; } }; // for testing
 })();

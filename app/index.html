@@ -21,13 +21,9 @@
           <div class="btnrow" id="letterKeys"></div>
           <button class="key reset" id="resetKey">Reset</button>
           <div class="btnrow" id="numberKeys"></div>
-          <!-- coin play only (staff panel): pretend coins -->
-          <div class="coinbox">
-            <span class="credits" id="dispCredits"></span>
-            <button class="coin dime" data-coin="1" aria-label="Insert a dime">10¢</button>
-            <button class="coin quarter" data-coin="3" aria-label="Insert a quarter">25¢</button>
-            <div class="slot"></div>
-          </div>
+          <!-- coin slot: every pick drops a coin in here -->
+          <div class="coinslot" id="coinSlot" aria-hidden="true"><div class="slot"></div><span>10¢</span></div>
+        </div>
         </div>
       </div>
     </section>
@@ -91,9 +87,6 @@
     <h2>DukeBox staff panel</h2>
     <label>Music volume <input type="range" id="admVol" min="0" max="1" step="0.05"></label>
     <label>Effects volume <input type="range" id="admSfx" min="0" max="1" step="0.05"></label>
-    <label>Mode
-      <select id="admMode"><option value="free">Free play</option><option value="coin">Coin play (pretend coins)</option></select>
-    </label>
     <div class="admin-btns">
       <button id="admSkip">Skip current song</button>
       <button id="admClear">Stop &amp; clear line</button>

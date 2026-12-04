@@ -96,15 +96,20 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .key.lit { background: linear-gradient(180deg, #ffffff, #fff38a 40%, #ffd31a); box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #a88a1e, 0 4px 0 #3e3210, 0 0 22px 6px rgba(255,220,60,.85); }
 .key.reset { flex: none; width: 84px; height: 34px; margin: 0 10px; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; }
 
-/* pretend coins: only in coin play (staff panel) */
-.coinbox { display: none; flex: none; align-items: center; gap: 8px; margin-left: 12px; padding: 0 10px; height: 62px; border-radius: 4px; background: #050507; box-shadow: inset 0 0 0 2px #2a2c31, 0 0 0 2px var(--gold); }
-body.coin-mode .coinbox { display: flex; }
-.credits { font-family: "DB Strip", "Helvetica Neue", sans-serif; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: #fff; white-space: nowrap; }
-.coin { flex: none; width: 44px; height: 44px; border-radius: 50%; font-family: "DB Display", Impact, sans-serif; font-size: 13px; color: #3a3a3a; background: radial-gradient(circle at 35% 30%, #fff, #c9c9c9 45%, #8d8d8d); box-shadow: inset 0 0 0 2px #a9a9a9, inset 0 0 0 4px #e8e8e8, 0 2px 5px rgba(0,0,0,.6); }
-.coin.quarter { width: 50px; height: 50px; }
-.coin.flying { position: fixed; z-index: 50; pointer-events: none; transition: transform .55s cubic-bezier(.4,0,.6,1), opacity .2s .5s; }
-.slot { position: relative; flex: none; width: 12px; height: 46px; border-radius: 3px; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi) 40%, var(--gold-lo)); }
-.slot::after { content: ""; position: absolute; left: 4px; top: 5px; width: 4px; height: 36px; background: #000; border-radius: 2px; }
+/* coin slot at the end of the buttons; every pick drops a coin in */
+.coinslot { flex: none; width: 74px; height: 62px; margin-left: 10px; border-radius: 5px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--gold-grad); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), 0 0 0 2px #5a3f0c, 0 4px 0 #3e2a08; }
+.coinslot .slot { width: 40px; height: 9px; border-radius: 5px; background: #050505; box-shadow: inset 0 2px 3px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.6); }
+.coinslot span { font-family: "DB Display", Impact, sans-serif; font-size: 18px; color: #4a3108; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.coinslot.clink { animation: clink .5s ease-out; }
+@keyframes clink { 0% { box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), 0 0 0 2px #5a3f0c, 0 4px 0 #3e2a08, 0 0 26px 10px rgba(255,220,120,.9); } }
+.flycoin {
+  position: fixed; z-index: 60; pointer-events: none; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: "DB Display", Impact, sans-serif; color: #5b5b5b;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d4d6d9 40%, #9a9da2 75%, #c8cacd);
+  box-shadow: inset 0 0 0 2px #8e9196, inset 0 0 0 5px #e6e7e9, 0 6px 12px rgba(0,0,0,.45);
+  backface-visibility: visible;
+}
 
 /* ---------- Glass title deck in a gold frame ---------- */
 .deck {
