@@ -1,4 +1,4 @@
-/* DukeBox — jukebox logic: title deck, push buttons, lamps, queue, record changer, music source (MEGA or local), light show. */
+/* DukeBox — jukebox logic: title deck, push buttons, queue, record changer, music source (MEGA or local), light show. */
 (() => {
   "use strict";
 
@@ -305,23 +305,12 @@
   const stripEl = (code) => document.querySelector(`.half .page:not([class*=leave]) .strip[data-code="${code}"]`);
   const pageOf = (code) => pages.findIndex((pl) => pl.includes(code[0]));
 
-  /* ------------------------------------------------------------ lamps (in the left ribbon window) */
-  const lampSelect = $("#lampSelect"), lampMade = $("#lampMade"), lampPlaying = $("#lampPlaying"), lampSelectTxt = $("#lampSelectTxt");
-  let madeTimer = null;
-  function renderLamps() {
-    const canPick = freePlay() || credits > 0;
-    lampSelectTxt.textContent = canPick ? "Make selection" : "Insert coin";
-    lampSelect.classList.toggle("on", canPick || !!pendingLetter);
-    lampSelect.classList.toggle("blink", !!pendingLetter || !canPick);
-    lampPlaying.classList.toggle("on", !!current);
-  }
-  function flashMade() {
-    lampMade.classList.add("on"); clearTimeout(madeTimer);
-    madeTimer = setTimeout(() => lampMade.classList.remove("on"), 2600);
-  }
+  /* ------------------------------------------------------------ status (messages now show at the top of the centre column) */
+  function renderLamps() {}
+  function flashMade() {}
 
 
-  /* ------------------------------------------------------------ yellow push buttons + pricing-card messages */
+  /* ------------------------------------------------------------ yellow push buttons + visitor messages */
   const letterKeys = $("#letterKeys"), numberKeys = $("#numberKeys"), keyEls = {};
   usedLetters.forEach((L) => {
     const k = el("button", "key", L);
@@ -337,7 +326,7 @@
   let msgTimer = null;
   function say(text, kind, hold) {
     dispMsg.textContent = text;
-    dispMsg.className = "card-msg" + (kind ? " " + kind + " blink" : "");
+    dispMsg.className = "pl-msg" + (kind ? " " + kind + " blink" : "");
     clearTimeout(msgTimer);
     if (hold) msgTimer = setTimeout(() => say(idleHint()), hold);
   }
@@ -403,10 +392,10 @@
   const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 
   /* ------------------------------------------------------------ credits / coins */
-  const dispCredits = $("#dispCredits"), dispQueue = $("#dispQueue");
+  const dispCredits = $("#dispCredits");
   function renderCredits() {
     document.body.classList.toggle("coin-mode", !freePlay());
-    dispCredits.textContent = freePlay() ? "Free play" : `Credits ${credits}`;
+    dispCredits.textContent = `Plays: ${credits}`;
     renderLamps();
   }
   document.querySelectorAll(".coin").forEach((c) => c.addEventListener("click", () => {
@@ -429,7 +418,6 @@
     setTimeout(() => { const s = stripEl(code); if (s) { s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); } }, p !== page ? 480 : 0);
   });
   function renderQueue() {
-    dispQueue.textContent = `${queue.length} waiting`;
     // the whole line, in order; it scrolls when it's longer than the column
     qHead.textContent = queue.length ? `Up next · ${queue.length} in line` : "Nothing in line yet";
     upnext.innerHTML = queue.map((t, i) =>
@@ -570,7 +558,7 @@
   // If the audio engine ever gets suspended mid-song (e.g. the OS sleeps the sound device), quietly wake it.
   setInterval(() => { if (current && !busy && ac && ac.state === "suspended") ac.resume().catch(() => {}); }, 1000);
 
-  /* ------------------------------------------------------------ light show: light rod, ribbon windows, glowing panels */
+  /* ------------------------------------------------------------ light show: light rod and glowing panels */
   const BANDS = 16;
   const bandLv = new Float32Array(BANDS);
   const rodEl = $("#rod"), rod = [];
@@ -579,28 +567,8 @@
     s.style.setProperty("--lv", 0);
     rodEl.appendChild(s); rod.push({ s, lv: 0, band: Math.min(BANDS - 1, Math.floor((i / 64) * BANDS)) });
   }
-  // orange-and-blue looping ribbons, drawn as two interlaced curly lines (prolate cycloids)
-  const NS = "http://www.w3.org/2000/svg";
-  function makeRibbons(svg, w, h, loops) {
-    const o = document.createElementNS(NS, "path"), b = document.createElementNS(NS, "path");
-    o.setAttribute("class", "o"); b.setAttribute("class", "b");
-    svg.appendChild(b); svg.appendChild(o);
-    return { o, b, w, h, loops };
-  }
-  function ribbonPath(r, phase, amp, flip) {
-    const { w, h, loops } = r, step = w / loops, a = step / (2 * Math.PI), bR = a * 1.9 * amp, cy = h / 2, dy = h * 0.36 * amp;
-    let d = "";
-    for (let i = 0; i <= loops * 24; i++) {
-      const t = (i / 24) * 2 * Math.PI + phase;
-      const x = a * (t - phase) - bR * Math.sin(t) * (flip ? -1 : 1) + bR * 0.2;
-      const y = cy + dy * Math.cos(t) * (flip ? -1 : 1);
-      d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-    }
-    return d;
-  }
-  const ribA = makeRibbons($("#ribbonsA"), 300, 70, 7), ribB = makeRibbons($("#ribbonsB"), 280, 96, 4);
   const root = document.documentElement;
-  let freq = null, energy = 0, bass = 0, flow = 0;
+  let freq = null, energy = 0, bass = 0;
   const bandPk = new Float32Array(BANDS).fill(40);
   function frame(now) {
     const playing = current && !audio.paused && !busy;
@@ -635,11 +603,6 @@
       bass += ((playing ? 0.3 : 0) - bass) * 0.1;
     }
     for (const r of rod) r.s.style.setProperty("--lv", r.lv.toFixed(3));
-    // ribbons flow faster and swell with the music
-    flow += (playing ? 0.012 + energy * 0.05 : changing ? 0.06 : attract ? 0.012 : 0.004);
-    const amp = 0.75 + (playing ? bass * 0.35 : 0.1 * Math.sin(now / 1500));
-    ribA.o.setAttribute("d", ribbonPath(ribA, flow, amp, false)); ribA.b.setAttribute("d", ribbonPath(ribA, flow + Math.PI, amp, false));
-    ribB.o.setAttribute("d", ribbonPath(ribB, -flow, amp, true)); ribB.b.setAttribute("d", ribbonPath(ribB, -flow + Math.PI, amp, true));
     root.style.setProperty("--energy", energy.toFixed(3));
     root.style.setProperty("--bass", bass.toFixed(3));
     requestAnimationFrame(frame);

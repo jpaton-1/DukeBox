@@ -8,9 +8,9 @@
 </head>
 <body>
 <div id="stage">
-  <!-- Cabinet modelled on the Wurlitzer 3700 "Americana" (1972–73): navy sparkle frame with chrome trim,
-       turquoise ribbed panels, stepped black selector plate, slanted glass title deck, script nameplate,
-       wood band and black base. The mechanism window shows the record changer at work. -->
+  <!-- Cabinet modelled on the Wurlitzer 3700 "Americana" (1972–73), in wood with gold trim and Duke-blue
+       ribbed panels: black selector plate, glass title deck, script nameplate, wood band and black base.
+       The mechanism window shows the record changer at work. -->
   <div class="cabinet">
 
     <!-- ===== upper turquoise panel with the selector plate ===== -->
@@ -21,33 +21,13 @@
           <div class="btnrow" id="letterKeys"></div>
           <button class="key reset" id="resetKey">Reset</button>
           <div class="btnrow" id="numberKeys"></div>
-        </div>
-        <div class="card">
-          <div class="card-text">
-            <div class="card-title" id="dispCredits">Free play</div>
-            <div class="card-msg" id="dispMsg">Press a letter, then a number</div>
-            <div class="card-small" id="dispQueue"></div>
-          </div>
-          <div class="coins">
+          <!-- coin play only (staff panel): pretend coins -->
+          <div class="coinbox">
+            <span class="credits" id="dispCredits"></span>
             <button class="coin dime" data-coin="1" aria-label="Insert a dime">10¢</button>
             <button class="coin quarter" data-coin="3" aria-label="Insert a quarter">25¢</button>
             <div class="slot"></div>
-            <div class="reject"></div>
           </div>
-        </div>
-        <div class="wordmark">Duke University Chapel</div>
-      </div>
-      <div class="step">
-        <div class="ribbonwin small">
-          <div class="lamps">
-            <span class="lamp" id="lampSelect"><span id="lampSelectTxt">Make selection</span></span>
-            <span class="lamp" id="lampMade">Selection made</span>
-            <span class="lamp" id="lampPlaying">Record playing</span>
-          </div>
-          <svg class="ribbons" id="ribbonsA" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
-        </div>
-        <div class="ribbonwin big">
-          <svg class="ribbons" id="ribbonsB" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true"></svg>
         </div>
       </div>
     </section>
@@ -57,6 +37,7 @@
       <div class="deck-glass" id="rackWindow">
         <div class="half left" id="deckLeft"></div>
         <div class="nowcol" id="now">
+          <div class="pl-msg" id="dispMsg">Press a letter, then a number</div>
           <div class="pl-label">Record playing</div>
           <div class="pl-code" id="nowCode">—</div>
           <div class="pl-tag" id="nowTag">Ready</div>
@@ -79,7 +60,6 @@
     <!-- ===== lower turquoise panel: nameplate + mechanism window ===== -->
     <section class="panel lower">
       <div class="nameplate" id="logo" title="Hold for staff panel"><span class="script">DukeBox</span></div>
-      <div class="plaque">The Flentrop Organ at 50</div>
       <div class="mech" aria-hidden="true">
         <div class="mech-in">
           <div class="donut-wrap"><div class="donut" id="donut"></div><div class="donut-hub"></div></div>
