@@ -4,7 +4,7 @@ A jukebox web app for the Flentrop at 50 exhibit, modelled on the Wurlitzer 3700
 
 ## Put it on the web, with the music on MEGA
 
-1. **Upload the music.** Drag everything inside `app/audio/` (the 151 `rec….m4a` files, 1.3 GB) into the shared MEGA folder **DukeBox**. Keep the file names as they are.
+1. **Upload the music.** Drag everything inside `app/audio/` (the 174 `rec….m4a` files, 1.4 GB) into the shared MEGA folder **DukeBox**. Keep the file names as they are.
 2. **The link is already in `config.js`:** `megaFolder: "https://mega.nz/folder/RUVmkDrK#GVZrTJRLT-wM6_djSbDa0A"`. If you ever share a different folder, paste its link there. A *file request* link won't work, because it only accepts uploads.
 3. **Publish the site.** Upload the `app` folder *without* the `audio/` subfolder to any static web host, such as Netlify (drag and drop the folder), GitHub Pages, or a Duke web space. `index.html` is the page.
 
@@ -29,7 +29,7 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 ## How visitors use it
 
 - Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
-- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
+- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S–U**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
 - The record playing now (code, title, composer, recording, time left) shows in the bottom panel, next to the record-changer window.
 - Every pick drops a coin: a dime pops up from the chosen title, arcs over and clinks into the coin slot at the end of the buttons. Play is always free.
 - Picks wait in line (up to 12). The whole line shows under "Up next" in the centre column, in order, and scrolls with a finger when it is long. Tapping a song there shows where it is on the deck. Messages such as "B7 selected · 2nd in line" appear at the top of the centre column. There's no chime when a song is added.
@@ -63,9 +63,9 @@ The 13 titles marked "Coming soon" already have their selection codes.
    python3 app/tools/update_library.py
    ```
    This converts any new audio into `audio/` (it needs ffmpeg: `brew install ffmpeg`) and rebuilds `data/tracks.js`.
-3. If you use MEGA, upload the new `.m4a` files from `audio/` to the MEGA folder, then publish the updated `data/tracks.js`.
+3. If you use MEGA, upload the new `.m4a` files from `audio/` to the MEGA folder, then publish the updated `data/tracks.js`. On the website, a recording that isn't on MEGA yet shows as "Coming soon" and lights up by itself once it's uploaded; the kiosk Mac plays it straight away from `audio/`.
 
-Selection codes go in Airtable order. Adding new *records*, not just audio, will shift the codes after them.
+Selection codes go in Airtable order. New records go at the end of `data/airtable-export.json`, so existing codes stay put. (The 12 December 1976 dedication service and recital were added this way, as S5–U7.)
 
 ## Running a kiosk Mac
 

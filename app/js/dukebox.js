@@ -190,7 +190,7 @@
         try {
           if (Date.now() < megaRestUntil) throw new Error("resting after a download limit");
           const f = (await withTimeout(megaFiles(), 20000)).get(t.id + CFG.audioExt);
-          if (!f) throw new Error("not in the MEGA folder");
+          if (!f) { t.missing = true; throw new Error("not in the MEGA folder"); }
           const buf = await withTimeout(f.downloadBuffer(), MEGA_TIMEOUT);
           return URL.createObjectURL(new Blob([buf], { type: "audio/mp4" }));
         } catch (e) {
@@ -212,6 +212,19 @@
     if (p) p.then((u) => { if (u && u.startsWith("blob:")) URL.revokeObjectURL(u); });
   }
   if (useMega) megaFiles().catch(() => {});  // look up the folder early so the first pick is quick
+  // Recordings added to the library but not uploaded to MEGA yet (and with no local copy) show as
+  // "Coming soon" instead of failing when picked. They light up by themselves once uploaded.
+  function markMissingOnMega() {
+    megaFiles().then(async (m) => {
+      const absent = TRACKS.filter((t) => t.available && !m.has(t.id + CFG.audioExt));
+      for (const t of absent) {
+        if (await localExists(t)) continue;
+        t.available = false;
+        document.querySelectorAll(`.strip[data-code="${t.code}"]`).forEach((s) => s.classList.add("soon"));
+      }
+      if (absent.length) console.info(`DukeBox: ${absent.length} recordings not on MEGA yet`);
+    }).catch(() => {});
+  }
 
   /* ------------------------------------------------------------ state */
   let queue = [];
@@ -533,6 +546,11 @@
     const srcP = sourceFor(t);
     prefetch();
     const src = await loadRecord(t, srcP);
+    if (!src && t.missing) {  // this one isn't on MEGA yet: skip just it, keep the line moving
+      t.available = false; decorateStrips();
+      say(`${t.code} coming soon — skipping`, "bad", 3000);
+      busy = false; await finishTrack(); return;
+    }
     if (!src) {
       // MEGA is over its download limit (or unreachable) and there's no local copy: don't skip through the
       // whole line one failure at a time; stop politely and let the visitor try again shortly.
@@ -689,5 +707,6 @@
 
   /* ------------------------------------------------------------ start */
   renderQueue(); renderNow(null, "Ready"); decorateStrips(); say(idleHint());
+  if (useMega) markMissingOnMega();
   window.DukeBox = { choose, audio, get audioState() { return ac && ac.state; }, get queue() { return queue; }, get current() { return current; }, get analysing() { return !!analyser; } }; // for testing
 })();
