@@ -470,18 +470,6 @@ window.DUKEBOX_TRACKS = [
  },
  {
   "code": "D0",
-  "id": "rectwASeBnXbd85KT",
-  "composer": "Johann Sebastian Bach",
-  "short": "Bach",
-  "piece": "In dir ist Freude, BWV 615",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "E1",
   "id": "recjxoSnNczmzc6Bc",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -493,7 +481,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E2",
+  "code": "E1",
   "id": "recwpRViUKiwXVgbg",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -505,7 +493,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E3",
+  "code": "E2",
   "id": "rec5Eip3CIK7BlrRW",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -517,7 +505,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E4",
+  "code": "E3",
   "id": "recIblnUpS6AAdeHd",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -529,7 +517,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E5",
+  "code": "E4",
   "id": "recaNU1wXmLby1Ss7",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -541,7 +529,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E6",
+  "code": "E5",
   "id": "recPUNqK6bZWHQiSb",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -553,7 +541,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E7",
+  "code": "E6",
   "id": "recOfk4Wl8H3j4toF",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -565,7 +553,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E8",
+  "code": "E7",
   "id": "recmQmFN9d55mwzdU",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -577,7 +565,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E9",
+  "code": "E8",
   "id": "rec9BLCPb70jcDPEQ",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -589,19 +577,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "E0",
-  "id": "recKxGPHZhd6IAatK",
-  "composer": "Johann Sebastian Bach",
-  "short": "Bach",
-  "piece": "Liebster Jesu, wir sind hier, BWV 731",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "F1",
+  "code": "E9",
   "id": "recfQcA9HwsMWo6im",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -613,7 +589,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F2",
+  "code": "E0",
   "id": "recS1HhKFg5CfsL8V",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -625,7 +601,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F3",
+  "code": "F1",
   "id": "recEjTITMjh31xD7d",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -637,7 +613,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F4",
+  "code": "F2",
   "id": "recolon2zDlu8j664",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -649,7 +625,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F5",
+  "code": "F3",
   "id": "reccL4TGvaqo2TVNd",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -661,7 +637,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F6",
+  "code": "F4",
   "id": "recIwB6819EnQoDVp",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -673,7 +649,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F7",
+  "code": "F5",
   "id": "recUPVvpdsRLNiuXn",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -685,7 +661,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F8",
+  "code": "F6",
   "id": "recONW5Fde67PcnMj",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -697,7 +673,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F9",
+  "code": "F7",
   "id": "recErmbtikKl50j3t",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -709,7 +685,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "F0",
+  "code": "F8",
   "id": "rec98DVrl120qWl9C",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -721,7 +697,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G1",
+  "code": "F9",
   "id": "rec6UeROqYBjiWeQt",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -733,7 +709,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G2",
+  "code": "F0",
   "id": "rec1YDcenzS65SG6c",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -745,7 +721,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G3",
+  "code": "G1",
   "id": "recZ63xEkuxfOzpIO",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -757,7 +733,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G4",
+  "code": "G2",
   "id": "recGkpw71RB3kJLGS",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -769,7 +745,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G5",
+  "code": "G3",
   "id": "rec4eCvR2ZM1DBq2J",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -781,7 +757,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G6",
+  "code": "G4",
   "id": "recc7wXuYZJ1rBZd2",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -793,7 +769,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G7",
+  "code": "G5",
   "id": "recIPYGUu5cWY6maO",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -805,7 +781,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G8",
+  "code": "G6",
   "id": "recE4sFR3KlGIQxUq",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -817,7 +793,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G9",
+  "code": "G7",
   "id": "recv6q7N6bJrEf520",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -829,7 +805,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "G0",
+  "code": "G8",
   "id": "recYS8gwsckP8cmMl",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -841,7 +817,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H1",
+  "code": "G9",
   "id": "recUy5FrcMfYGn532",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -853,7 +829,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H2",
+  "code": "G0",
   "id": "recLQJjJ0FscHIYI1",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -865,7 +841,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H3",
+  "code": "H1",
   "id": "rec2mUoKLjgMB5Nig",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -877,7 +853,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H4",
+  "code": "H2",
   "id": "recQVv7thOoEDROKV",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -889,7 +865,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H5",
+  "code": "H3",
   "id": "recEf1vDNN9LMLjfL",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -901,7 +877,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H6",
+  "code": "H4",
   "id": "recKwIxC7QuZUitTy",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -913,7 +889,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H7",
+  "code": "H5",
   "id": "recoCuXZefKvcKNdD",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -925,7 +901,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H8",
+  "code": "H6",
   "id": "recvms1GOzlzk9oBi",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -937,7 +913,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H9",
+  "code": "H7",
   "id": "rec80swjof1ycQz8v",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -949,7 +925,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "H0",
+  "code": "H8",
   "id": "recUu3QGMMpoe3J9Z",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -961,7 +937,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J1",
+  "code": "H9",
   "id": "recbtreGgLyjSifkV",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -973,7 +949,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J2",
+  "code": "H0",
   "id": "recnIdYnDpC8WX4ov",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -985,7 +961,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J3",
+  "code": "J1",
   "id": "recF8Ap0krxJa2Jqt",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -997,7 +973,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J4",
+  "code": "J2",
   "id": "recWTDyo7oblDQST9",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1009,7 +985,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J5",
+  "code": "J3",
   "id": "recceFDffLHANr8nA",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1021,7 +997,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J6",
+  "code": "J4",
   "id": "recV6u2nMq7ZGZ2iA",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1033,7 +1009,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J7",
+  "code": "J5",
   "id": "rec4cxwn0g0VLljYd",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1045,7 +1021,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J8",
+  "code": "J6",
   "id": "recZupsg0qubEME5p",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1057,7 +1033,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J9",
+  "code": "J7",
   "id": "recE568oWIWrq9f0v",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1069,7 +1045,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "J0",
+  "code": "J8",
   "id": "recgrUqdjl9NxczAZ",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1081,7 +1057,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K1",
+  "code": "J9",
   "id": "recMOTkUTgDi2S3pX",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1093,7 +1069,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K2",
+  "code": "J0",
   "id": "receKaACGHaRcTtjw",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1105,7 +1081,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K3",
+  "code": "K1",
   "id": "recoTnwwFgCgLXV45",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1117,7 +1093,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K4",
+  "code": "K2",
   "id": "recmeAYAatXn3Yj2F",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1129,7 +1105,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K5",
+  "code": "K3",
   "id": "recxhYTyMT1gEmWkD",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1141,7 +1117,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K6",
+  "code": "K4",
   "id": "rec0nrr0ZO5v2A3bh",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1153,7 +1129,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K7",
+  "code": "K5",
   "id": "recyS3jcApSreMWPg",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1165,19 +1141,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K8",
-  "id": "recCy7hlMj50oOP9W",
-  "composer": "Johann Sebastian Bach",
-  "short": "Bach",
-  "piece": "Toccata in F Major, BWV 540",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "K9",
+  "code": "K6",
   "id": "recbJf24Gl9qXocBi",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1189,7 +1153,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "K0",
+  "code": "K7",
   "id": "recSatnrXrtrfddqp",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1201,7 +1165,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L1",
+  "code": "K8",
   "id": "recTh7wGE4XDF1HsQ",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1213,7 +1177,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L2",
+  "code": "K9",
   "id": "reczEhELiDMx1q7nc",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1225,7 +1189,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L3",
+  "code": "K0",
   "id": "rec4WHupQL134NNEW",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1237,7 +1201,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L4",
+  "code": "L1",
   "id": "recHbMdotMgpgLpHM",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1249,7 +1213,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L5",
+  "code": "L2",
   "id": "recAMGL2vxwzYBpbz",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1261,19 +1225,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L6",
-  "id": "rec2HjrBBLWYIDHiB",
-  "composer": "Johann Sebastian Bach",
-  "short": "Bach",
-  "piece": "Von Gott will ich nicht lassen, BWV 658",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "L7",
+  "code": "L3",
   "id": "recoJIJ1wFhoisA4X",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1285,7 +1237,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L8",
+  "code": "L4",
   "id": "rechG2aKOXU70smSu",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1297,7 +1249,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L9",
+  "code": "L5",
   "id": "recmncBGkVR39230p",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1309,7 +1261,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "L0",
+  "code": "L6",
   "id": "recwxgUdlkUsph1Ph",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1321,7 +1273,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "M1",
+  "code": "L7",
   "id": "recJOzKXzH61qNWVt",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1333,7 +1285,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "M2",
+  "code": "L8",
   "id": "reczETEeRziRvjKPf",
   "composer": "Anonymous",
   "short": "Anonymous",
@@ -1345,7 +1297,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "M3",
+  "code": "L9",
   "id": "recl1VY9wKfkSYFcN",
   "composer": "Anonymous",
   "short": "Anonymous",
@@ -1357,67 +1309,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "M4",
-  "id": "recgougKp1rPmpogp",
-  "composer": "Jacques Boyvin",
-  "short": "Boyvin",
-  "piece": "Basse de cromorne",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "M5",
-  "id": "recu8GxU12vyQkdb8",
-  "composer": "Jacques Boyvin",
-  "short": "Boyvin",
-  "piece": "Concert de flûtes",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "M6",
-  "id": "recYcPuV4WHUV91NI",
-  "composer": "Jacques Boyvin",
-  "short": "Boyvin",
-  "piece": "Grand prélude à 5 parties, à 2 chœurs",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "M7",
-  "id": "recPxZeCFK7MhgIab",
-  "composer": "Jacques Boyvin",
-  "short": "Boyvin",
-  "piece": "Petit cornet ou petite tierce",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "M8",
-  "id": "rec2ElEfFcSinW1UI",
-  "composer": "Jacques Boyvin",
-  "short": "Boyvin",
-  "piece": "Tierce en taille",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "M9",
+  "code": "L0",
   "id": "recnSzzz7vlVr0nif",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1429,7 +1321,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "M0",
+  "code": "M1",
   "id": "recQyQoSxbLoSUyo6",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1441,7 +1333,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N1",
+  "code": "M2",
   "id": "recs3225JxpZYxZJb",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1453,7 +1345,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N2",
+  "code": "M3",
   "id": "reczo4VRwEGSsOKLt",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1465,7 +1357,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N3",
+  "code": "M4",
   "id": "recowIMqLbCNPWkFW",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1477,7 +1369,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N4",
+  "code": "M5",
   "id": "receoQwvVScZBpgga",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1489,7 +1381,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N5",
+  "code": "M6",
   "id": "recQDMQbu9BDHM1rd",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1501,7 +1393,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N6",
+  "code": "M7",
   "id": "reckd27weBZ0auguh",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1513,7 +1405,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N7",
+  "code": "M8",
   "id": "rec0rLKtz18ctCONl",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1525,7 +1417,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N8",
+  "code": "M9",
   "id": "recGKPc4QPL1b2P79",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1537,7 +1429,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N9",
+  "code": "M0",
   "id": "recNkT152Z69uPMGK",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1549,7 +1441,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "N0",
+  "code": "N1",
   "id": "recPnBQHe6doP36nw",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1561,7 +1453,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P1",
+  "code": "N2",
   "id": "recbl0YpfneRXmZC6",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1573,7 +1465,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P2",
+  "code": "N3",
   "id": "recqcx7PW3yPl71gb",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1585,7 +1477,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P3",
+  "code": "N4",
   "id": "recEXNHvfA5uL03Lm",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1597,7 +1489,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P4",
+  "code": "N5",
   "id": "recyTf0TbbCj3woRM",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1609,7 +1501,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P5",
+  "code": "N6",
   "id": "recGAOmAN7IJw027b",
   "composer": "Johannes Brahms",
   "short": "Brahms",
@@ -1621,7 +1513,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P6",
+  "code": "N7",
   "id": "recp2cWRdrCOU0vRi",
   "composer": "Dietrich Buxtehude",
   "short": "Buxtehude",
@@ -1633,7 +1525,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P7",
+  "code": "N8",
   "id": "recxeiht9gYiOn9MB",
   "composer": "Dietrich Buxtehude",
   "short": "Buxtehude",
@@ -1645,7 +1537,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P8",
+  "code": "N9",
   "id": "recg8XHDQhC7ayRVB",
   "composer": "Dietrich Buxtehude",
   "short": "Buxtehude",
@@ -1657,19 +1549,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "P9",
-  "id": "recXK0DybPQipOsUr",
-  "composer": "Dietrich Buxtehude",
-  "short": "Buxtehude",
-  "piece": "Passacaglia in D Minor, BuxWV 161",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "P0",
+  "code": "N0",
   "id": "recIctLAyvDSuEIlW",
   "composer": "Juan Cabanilles",
   "short": "Cabanilles",
@@ -1681,7 +1561,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q1",
+  "code": "P1",
   "id": "reckf5eH2Uvtd3JUJ",
   "composer": "Juan Cabanilles",
   "short": "Cabanilles",
@@ -1693,7 +1573,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q2",
+  "code": "P2",
   "id": "recGIvzTOG2yRgnOj",
   "composer": "Carson Cooman",
   "short": "Cooman",
@@ -1705,19 +1585,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q3",
-  "id": "recDJiG5m1Vj4lPhM",
-  "composer": "Jean-François Dandrieu",
-  "short": "Dandrieu",
-  "piece": "Duo sur la trompette",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "Q4",
+  "code": "P3",
   "id": "recs7BLPtox3dRSr6",
   "composer": "Sebastián Durón",
   "short": "Durón",
@@ -1729,31 +1597,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q5",
-  "id": "recoJGPUBV50C9T0v",
-  "composer": "César Franck",
-  "short": "Franck",
-  "piece": "Final in B-flat Major, Op. 21",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "Q6",
-  "id": "recvTUBLBHQbrQauY",
-  "composer": "Iain Hamilton",
-  "short": "Hamilton",
-  "piece": "A Vision of Canopus (world premiere)",
-  "artist": "Fenner Douglass",
-  "album": "Fenner Douglass: Inaugural Recital, Second Performance (December 12, 1976)",
-  "label": "Duke University",
-  "year": 1976,
-  "available": false
- },
- {
-  "code": "Q7",
+  "code": "P4",
   "id": "recNfJCPWTulQ5Cxv",
   "composer": "George Frederic Handel",
   "short": "Handel",
@@ -1765,7 +1609,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q8",
+  "code": "P5",
   "id": "recrr3YCEMNKNBOkW",
   "composer": "George Frederic Handel",
   "short": "Handel",
@@ -1777,7 +1621,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q9",
+  "code": "P6",
   "id": "reci313irixq4kAHq",
   "composer": "Nicolaus Hasse",
   "short": "Hasse",
@@ -1789,7 +1633,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "Q0",
+  "code": "P7",
   "id": "recHX6lWXE4JyzplD",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1801,7 +1645,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R1",
+  "code": "P8",
   "id": "recAm2aqudpiYzwaj",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1813,7 +1657,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R2",
+  "code": "P9",
   "id": "recYFZhL3Xa6kArzP",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1825,7 +1669,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R3",
+  "code": "P0",
   "id": "reckkvn0ZVOaiFnSo",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1837,7 +1681,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R4",
+  "code": "Q1",
   "id": "reco12xnV7dmj1mtz",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1849,7 +1693,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R5",
+  "code": "Q2",
   "id": "reczsYOQOxmFZgH86",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1861,7 +1705,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R6",
+  "code": "Q3",
   "id": "recLWQB3WpfADblVz",
   "composer": "Felix Mendelssohn",
   "short": "Mendelssohn",
@@ -1873,7 +1717,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R7",
+  "code": "Q4",
   "id": "receVrq4KofiLhl5b",
   "composer": "Jean Joseph Mouret",
   "short": "Mouret",
@@ -1885,7 +1729,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R8",
+  "code": "Q5",
   "id": "rec7sovpB4vIJyvu8",
   "composer": "Josef Rheinberger",
   "short": "Rheinberger",
@@ -1897,7 +1741,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R9",
+  "code": "Q6",
   "id": "rec7btV1XFcbnhnFq",
   "composer": "Josef Rheinberger",
   "short": "Rheinberger",
@@ -1909,7 +1753,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "R0",
+  "code": "Q7",
   "id": "recS2FzsjSlmGmF5T",
   "composer": "Robert Schumann",
   "short": "Schumann",
@@ -1921,7 +1765,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S1",
+  "code": "Q8",
   "id": "rechPOAmJU6bSgFKg",
   "composer": "Robert Schumann",
   "short": "Schumann",
@@ -1933,7 +1777,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S2",
+  "code": "Q9",
   "id": "rec7opWoC8SsxZ6qU",
   "composer": "Franz Tunder",
   "short": "Tunder",
@@ -1945,7 +1789,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S3",
+  "code": "Q0",
   "id": "reckwrlUUt2LL5qqY",
   "composer": "Louis Vierne",
   "short": "Vierne",
@@ -1957,7 +1801,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S4",
+  "code": "R1",
   "id": "reccZJy7I1F8cpGtH",
   "composer": "Charles-Marie Widor",
   "short": "Widor",
@@ -1969,7 +1813,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S5",
+  "code": "R2",
   "id": "recIUw2bui0CfPMtz",
   "composer": "Dietrich Buxtehude",
   "short": "Buxtehude",
@@ -1981,7 +1825,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S6",
+  "code": "R3",
   "id": "recWNS0VIfCma11wg",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -1993,7 +1837,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S7",
+  "code": "R4",
   "id": "recp1Q13f6sLj7WqD",
   "composer": "William Byrd",
   "short": "Byrd",
@@ -2005,7 +1849,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S8",
+  "code": "R5",
   "id": "recMUPxRsDABsikod",
   "composer": "Martin Luther",
   "short": "Luther",
@@ -2017,7 +1861,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S9",
+  "code": "R6",
   "id": "rec870J69LAOijm7F",
   "composer": "Robert T. Young",
   "short": "Young",
@@ -2029,7 +1873,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "S0",
+  "code": "R7",
   "id": "recs3cERyjT9Qoq7n",
   "composer": "Ralph Vaughan Williams",
   "short": "Vaughan Williams",
@@ -2041,7 +1885,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T1",
+  "code": "R8",
   "id": "reciw9t5Ds4mqYI3p",
   "composer": "John O. Blackburn",
   "short": "Blackburn",
@@ -2053,7 +1897,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T2",
+  "code": "R9",
   "id": "recBPijUwsLg7Y1uo",
   "composer": "James T. Cleland",
   "short": "Cleland",
@@ -2065,7 +1909,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T3",
+  "code": "R0",
   "id": "recfr5NPsYbLlofFT",
   "composer": "Robert T. Young",
   "short": "Young",
@@ -2077,7 +1921,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T4",
+  "code": "S1",
   "id": "recjiyi5krUZs409D",
   "composer": "James T. Cleland",
   "short": "Cleland",
@@ -2089,7 +1933,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T5",
+  "code": "S2",
   "id": "recZxwThJZ8NwaJVH",
   "composer": "Terry Sanford",
   "short": "Sanford",
@@ -2101,7 +1945,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T6",
+  "code": "S3",
   "id": "recoF9MMfCfyFmnY3",
   "composer": "Dirk Andries Flentrop",
   "short": "Flentrop",
@@ -2113,7 +1957,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T7",
+  "code": "S4",
   "id": "recwkBUfCYLOKDIZ2",
   "composer": "Iain Hamilton",
   "short": "Hamilton",
@@ -2125,7 +1969,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T8",
+  "code": "S5",
   "id": "recB5hC2V2TNwyRuK",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -2137,7 +1981,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T9",
+  "code": "S6",
   "id": "recQ3dF2j0TzECuS1",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -2149,7 +1993,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "T0",
+  "code": "S7",
   "id": "rec23JzwGv10vlDqn",
   "composer": "Johann Sebastian Bach",
   "short": "Bach",
@@ -2161,7 +2005,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U1",
+  "code": "S8",
   "id": "rec2CyS9PviRVFc5n",
   "composer": "Jean-François Dandrieu",
   "short": "Dandrieu",
@@ -2173,7 +2017,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U2",
+  "code": "S9",
   "id": "rec6Zw0XpxIRsSdkv",
   "composer": "Jacques Boyvin",
   "short": "Boyvin",
@@ -2185,7 +2029,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U3",
+  "code": "S0",
   "id": "recZtKBVkR0UmSFYU",
   "composer": "Jacques Boyvin",
   "short": "Boyvin",
@@ -2197,7 +2041,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U4",
+  "code": "T1",
   "id": "recRx5akZfkRqOByp",
   "composer": "Jacques Boyvin",
   "short": "Boyvin",
@@ -2209,7 +2053,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U5",
+  "code": "T2",
   "id": "recRTNDu9DD2giR5I",
   "composer": "Jacques Boyvin",
   "short": "Boyvin",
@@ -2221,7 +2065,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U6",
+  "code": "T3",
   "id": "recRdJQM39Uh1kH8K",
   "composer": "Jacques Boyvin",
   "short": "Boyvin",
@@ -2233,7 +2077,7 @@ window.DUKEBOX_TRACKS = [
   "available": true
  },
  {
-  "code": "U7",
+  "code": "T4",
   "id": "recrBZnKLXkhkxwHZ",
   "composer": "César Franck",
   "short": "Franck",

@@ -29,7 +29,7 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 ## How visitors use it
 
 - Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
-- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S–U**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
+- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S–T**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
 - The record playing now (code, title, composer, recording, time left) shows in the bottom panel, next to the record-changer window.
 - Every pick drops a coin: a dime pops up from the chosen title, arcs over and clinks into the coin slot at the end of the buttons. Play is always free.
 - Picks wait in line (up to 12). The whole line shows under "Up next" in the centre column, in order, and scrolls with a finger when it is long. Tapping a song there shows where it is on the deck. Messages such as "B7 selected · 2nd in line" appear at the top of the centre column. There's no chime when a song is added.
@@ -53,9 +53,9 @@ Settings you change here are remembered on this Mac.
 
 Edit `config.js`. It covers the line length, a time limit for long pieces (`maxPlaySeconds`), the attract delay, hiding the mouse pointer, and so on.
 
-## When the missing recordings arrive
+## Adding recordings
 
-The 13 titles marked "Coming soon" already have their selection codes.
+Airtable records with no audio are left off the jukebox. 13 such records, from the second performance of Fenner Douglass's inaugural recital, are left off at the moment.
 
 1. Add the audio to Airtable. Then either ask Claude to re-pull the base, or put the files in `../Audio Files/` and update `data/airtable-export.json` with each record's file name.
 2. Run:
@@ -65,7 +65,7 @@ The 13 titles marked "Coming soon" already have their selection codes.
    This converts any new audio into `audio/` (it needs ffmpeg: `brew install ffmpeg`) and rebuilds `data/tracks.js`.
 3. If you use MEGA, upload the new `.m4a` files from `audio/` to the MEGA folder, then publish the updated `data/tracks.js`. On the website, a recording that isn't on MEGA yet shows as "Coming soon" and lights up by itself once it's uploaded; the kiosk Mac plays it straight away from `audio/`.
 
-Selection codes go in Airtable order. New records go at the end of `data/airtable-export.json`, so existing codes stay put. (The 12 December 1976 dedication service and recital were added this way, as S5–U7.)
+Selection codes go in the order of `data/airtable-export.json`, counting only records that have audio. New records go at the end, so existing codes stay put; but when audio arrives for a record that was left off, the codes after it move up by one.
 
 ## Running a kiosk Mac
 

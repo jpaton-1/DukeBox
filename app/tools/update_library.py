@@ -5,7 +5,8 @@
 2. For every record whose source file exists in "../Audio Files", makes a
    browser-friendly AAC copy at audio/<record id>.m4a (skips ones already done).
 3. Writes data/tracks.js, which the jukebox loads, with a selection code
-   (A1 ... V0) for every record. Records without audio show as "Coming soon".
+   (A1 ... V0) for every record that has audio. Records without audio are left
+   off the jukebox until their audio arrives (codes after them shift then).
 
 Run from anywhere:  python3 app/tools/update_library.py
 Needs ffmpeg (brew install ffmpeg).
@@ -53,8 +54,10 @@ def main():
         for err in ex.map(convert, recs):
             if err:
                 print("WARNING:", err)
+    playable = [r for r in recs if os.path.exists(os.path.join(OUT, r["id"] + ".m4a"))]
+    left_out = [r for r in recs if r not in playable]
     tracks = []
-    for i, r in enumerate(recs):
+    for i, r in enumerate(playable):
         code = LETTERS[i // 10] + str((i % 10 + 1) % 10)
         tracks.append({
             "code": code,
@@ -73,8 +76,9 @@ def main():
         f.write("window.DUKEBOX_TRACKS = ")
         json.dump(tracks, f, ensure_ascii=False, indent=1)
         f.write(";\n")
-    n = sum(t["available"] for t in tracks)
-    print(f"tracks.js written: {len(tracks)} selections, {n} playable, {len(tracks) - n} coming soon")
+    print(f"tracks.js written: {len(tracks)} selections")
+    for r in left_out:
+        print(f"  left off (no audio): {tidy(r['short'])} — {tidy(r['piece'])} ({tidy(r['album'])})")
 
 
 if __name__ == "__main__":
