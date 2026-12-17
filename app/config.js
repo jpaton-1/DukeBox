@@ -15,7 +15,7 @@ window.DUKEBOX_CONFIG = {
   kioskUsesLocalAudio: true,
 
 
-  lettersPerPage: 4,             // letter columns shown at once; fewer = larger type (4 suits older visitors)
+  lettersPerPage: 2,             // letter columns shown at once: 2 gives wide cards with the organist and occasion; 4 fits more, smaller
   maxQueue: 12,                  // most songs waiting in line at once
   maxPlaySeconds: 0,             // 0 = play every piece in full; e.g. 240 fades out long pieces at 4 minutes
   attractAfterSeconds: 45,       // light show + "touch to play" when nobody has touched it for this long

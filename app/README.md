@@ -29,7 +29,7 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 ## How visitors use it
 
 - Tap a title strip, or press a **letter** and then a **number** on the yellow selector buttons (for example **B 7**).
-- The deck shows four letters at a time in large type: **A–D**, **E–H**, **J–M**, **N–R** and **S–T**. Switch with the buttons under "Record playing", or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js` sets how many letters show at once; fewer means larger type.)
+- The deck shows two letters at a time, one each side of the centre column, as wide cards: title and composer on the first line, organist and occasion on the second. Pages run **A–B**, **C–D** … **S–T**; switch with the buttons at the bottom of the centre column, or swipe across the titles. Pressing a letter also jumps to its page. (`lettersPerPage` in `config.js`: 4 fits more letters on a page, in narrower cards.)
 - The record playing now (code, title, composer, recording, time left) shows in the bottom panel, next to the record-changer window.
 - Every pick drops a coin: a dime pops up from the chosen title, arcs over and clinks into the coin slot at the end of the buttons. Play is always free.
 - Picks wait in line (up to 12). The whole line shows under "Up next" in the centre column, in order, and scrolls with a finger when it is long. Tapping a song there shows where it is on the deck. Messages such as "B7 selected · 2nd in line" appear at the top of the centre column. There's no chime when a song is added.

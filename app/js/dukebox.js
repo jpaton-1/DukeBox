@@ -258,7 +258,10 @@
     const b = el("button", "strip" + (t.available ? "" : " soon"));
     b.dataset.code = code;
     b.style.setProperty("--n", n);
-    b.innerHTML = `<span class="piece">${esc(t.piece)}<span class="who">${esc(t.short)}</span></span>`;
+    // line 1: title — composer; line 2: organist · occasion (the spoken parts of a service have no organist)
+    const credit = [t.organist && `${t.organist}, organ`, t.occasion].filter(Boolean).join(" · ");
+    b.innerHTML = `<span class="l1"><span class="piece">${esc(t.piece)}</span><span class="who">${esc(t.short)}</span></span>` +
+      (credit ? `<span class="l2">${esc(credit)}</span>` : "");
     b.addEventListener("click", () => tapStrip(code));
     return b;
   }
