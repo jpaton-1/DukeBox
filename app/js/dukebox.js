@@ -270,7 +270,7 @@
   }
   pages.forEach((pl, p) => {
     const tb = el("button", "", pl.length > 1 ? `${pl[0]}–${pl[pl.length - 1]}` : pl[0]);
-    tb.addEventListener("click", () => { SFX.click(); showPage(p); });
+    tb.addEventListener("click", () => showPage(p));
     tabsEl.appendChild(tb);
   });
   let halves = [buildHalf(0, 0), buildHalf(0, 1)];
@@ -284,7 +284,6 @@
     halves.forEach((h) => h.classList.add("enter-" + dir));
     deckLeft.appendChild(halves[0]); deckRight.appendChild(halves[1]);
     page = p;
-    SFX.whirr(0.45);
     decorateStrips();
   }
   let swallowClick = false;
