@@ -176,6 +176,16 @@
   // so play it directly and leave MEGA's download allowance alone. Everywhere else, MEGA comes first.
   const onKiosk = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const useMega = !!CFG.megaFolder && !(onKiosk && CFG.kioskUsesLocalAudio !== false);
+  // US-only recordings stay off the deck on the website until a country lookup says the visitor is
+  // in the US. If the lookup can't be made, they stay off. The exhibit Mac always has them.
+  const usOnly = new Set(onKiosk ? [] : CFG.usOnly || []);
+  TRACKS.forEach((t) => { if (usOnly.has(t.id)) t.hidden = true; });
+  async function visitorCountry() {
+    const get = async (url) => { const r = await withTimeout(fetch(url, { cache: "no-store" }), 6000); if (!r.ok) throw new Error(r.status); return r.text(); };
+    try { const m = (await get("https://1.1.1.1/cdn-cgi/trace")).match(/^loc=([A-Z]{2})$/m); if (m) return m[1]; } catch (e) {}
+    try { return JSON.parse(await get("https://api.country.is/")).country || ""; } catch (e) {}
+    return "";
+  }
   let megaRestUntil = 0;       // after MEGA refuses (download limit) or stalls, leave it alone for a while
   const MEGA_TIMEOUT = 60000, MEGA_REST = 10 * 60000;
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timed out")), ms))]);
@@ -244,7 +254,7 @@
 
   function stripFor(code, n) {
     const t = byCode.get(code);
-    if (!t) return el("div", "strip empty");
+    if (!t || t.hidden) return el("div", "strip empty");
     const b = el("button", "strip" + (t.available ? "" : " soon"));
     b.dataset.code = code;
     b.style.setProperty("--n", n);
@@ -383,7 +393,7 @@
   function choose(code) {
     const t = byCode.get(code), strip = stripEl(code);
     const reject = (msg) => { SFX.buzz(); say(msg, "bad", 2600); if (strip) { strip.classList.remove("nope"); void strip.offsetWidth; strip.classList.add("nope"); } };
-    if (!t) return reject(`${code} — no such selection`);
+    if (!t || t.hidden) return reject(`${code} — no such selection`);
     if (!t.available) return reject(`${code} coming soon`);
     if (current && current.code === code) return reject(`${code} is playing now`);
     const qi = queue.findIndex((q) => q.code === code);
@@ -453,7 +463,7 @@
       nowCode.textContent = "♪";
       nowPiece.textContent = document.body.classList.contains("attract") ? "Touch any title to play" : "Choose a selection";
       nowComposer.textContent = "";
-      nowOrganist.textContent = `${TRACKS.filter((x) => x.available).length} recordings from Duke Chapel`;
+      nowOrganist.textContent = `${TRACKS.filter((x) => x.available && !x.hidden).length} recordings from Duke Chapel`;
       nowOccasion.textContent = "";
       nowTime.textContent = ""; progress.style.width = "0";
       return;
@@ -712,5 +722,14 @@
   /* ------------------------------------------------------------ start */
   renderQueue(); renderNow(null, "Ready"); decorateStrips(); say(idleHint());
   if (useMega) markMissingOnMega();
+  if (usOnly.size) visitorCountry().then((cc) => {
+    console.info(`DukeBox: visitor country ${cc || "unknown"}`);
+    if (cc !== "US") return;
+    TRACKS.forEach((t) => { t.hidden = false; });
+    halves.forEach((h) => h.remove());              // redraw the page on show, without the slide
+    halves = [buildHalf(page, 0), buildHalf(page, 1)];
+    deckLeft.appendChild(halves[0]); deckRight.appendChild(halves[1]);
+    decorateStrips(); if (!current) renderNow(null, "Ready");
+  });
   window.DukeBox = { choose, audio, get audioState() { return ac && ac.state; }, get queue() { return queue; }, get current() { return current; }, get analysing() { return !!analyser; } }; // for testing
 })();

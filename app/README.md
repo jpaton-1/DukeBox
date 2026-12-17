@@ -49,6 +49,10 @@ Double-click **`Start DukeBox.command`**. It starts a small local server and ope
 
 Settings you change here are remembered on this Mac.
 
+## US-only recordings
+
+`usOnly` in `config.js` lists recordings (by Airtable record id) that the website offers only to visitors in the United States: at the moment R7, Vaughan Williams's Mass in G minor, which is public domain in the US but protected in the UK and EU until the end of 2028. The page asks Cloudflare (with country.is as a backup) which country the visitor is in; if the answer isn't "US", or there is no answer, the selection is an empty slot. The exhibit Mac always plays it. This is a good-faith restriction only: the file is still in the public MEGA folder, and a determined visitor with a VPN can get round it.
+
 ## Settings
 
 Edit `config.js`. It covers the line length, a time limit for long pieces (`maxPlaySeconds`), the attract delay, hiding the mouse pointer, and so on.

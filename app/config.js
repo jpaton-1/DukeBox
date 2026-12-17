@@ -24,5 +24,9 @@ window.DUKEBOX_CONFIG = {
   effectsVolume: 0.35,           // clicks, chimes and mechanism sounds; 0 turns them off
   adminHoldSeconds: 3,           // hold the DukeBox logo this long for the staff panel
   autoFullscreen: false,         // true: fill the whole screen on the first touch (web browsers). Off: use the staff panel's Full screen button
-  hideCursor: false              // true on the touchscreen to hide the mouse pointer
+  hideCursor: false,             // true on the touchscreen to hide the mouse pointer
+  // Recordings the website offers only to visitors in the United States (Airtable record ids).
+  // The exhibit Mac always plays them. Vaughan Williams's Mass in G minor (1922) is public domain in
+  // the US but still protected in the UK and EU until the end of 2028.
+  usOnly: ["recs3cERyjT9Qoq7n"]
 };
