@@ -23,6 +23,6 @@ window.DUKEBOX_CONFIG = {
   musicVolume: 0.9,              // 0 to 1
   effectsVolume: 0.35,           // clicks, chimes and mechanism sounds; 0 turns them off
   adminHoldSeconds: 3,           // hold the DukeBox logo this long for the staff panel
-  autoFullscreen: true,          // fill the whole screen on the first touch (web browsers); Esc leaves full screen
+  autoFullscreen: false,         // true: fill the whole screen on the first touch (web browsers). Off: use the staff panel's Full screen button
   hideCursor: false              // true on the touchscreen to hide the mouse pointer
 };
