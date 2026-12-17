@@ -433,7 +433,7 @@
 
   /* ------------------------------------------------------------ now playing + queue */
   const nowTag = $("#nowTag"), nowTime = $("#nowTime"), nowCode = $("#nowCode"), nowPiece = $("#nowPiece"),
-        nowComposer = $("#nowComposer"), nowMeta = $("#nowMeta"), progress = $("#progress"), upnext = $("#upnext"), qHead = $("#qHead");
+        nowComposer = $("#nowComposer"), nowOrganist = $("#nowOrganist"), nowOccasion = $("#nowOccasion"), progress = $("#progress"), upnext = $("#upnext"), qHead = $("#qHead");
   // tapping a song in the line shows where it is on the deck
   upnext.addEventListener("click", (e) => {
     const li = e.target.closest("li"); if (!li) return;
@@ -453,12 +453,17 @@
       nowCode.textContent = "♪";
       nowPiece.textContent = document.body.classList.contains("attract") ? "Touch any title to play" : "Choose a selection";
       nowComposer.textContent = "";
-      nowMeta.textContent = `${TRACKS.filter((x) => x.available).length} recordings from Duke Chapel`;
+      nowOrganist.textContent = `${TRACKS.filter((x) => x.available).length} recordings from Duke Chapel`;
+      nowOccasion.textContent = "";
       nowTime.textContent = ""; progress.style.width = "0";
       return;
     }
     nowCode.textContent = t.code; nowPiece.textContent = t.piece; nowComposer.textContent = t.composer;
-    nowMeta.textContent = [t.artist, [t.album, t.year].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+    // "Organist" (left blank for the spoken parts of a service) and the occasion or record it comes from
+    const line = (el, label, text) => { el.innerHTML = text ? `<span class="np-label">${label}</span>${esc(text)}` : ""; };
+    line(nowOrganist, "Organist", t.organist);
+    const event = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(t.occasion || "");
+    line(nowOccasion, event ? "Occasion" : "Recording", t.occasion);
   }
 
   /* ------------------------------------------------------------ record changer (mechanism window)

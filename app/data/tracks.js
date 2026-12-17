@@ -9,6 +9,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -21,6 +23,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -33,6 +37,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -45,6 +51,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -57,6 +65,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -69,6 +79,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -81,6 +93,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -93,6 +107,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -105,6 +121,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -117,6 +135,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -129,6 +149,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -141,6 +163,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -153,6 +177,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -165,6 +191,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -177,6 +205,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -189,6 +219,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -201,6 +233,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -213,6 +247,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -225,6 +261,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -237,6 +275,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -249,6 +289,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -261,6 +303,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -273,6 +317,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -285,6 +331,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -297,6 +345,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -309,6 +359,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -321,6 +373,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -333,6 +387,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -345,6 +401,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -357,6 +415,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -369,6 +429,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -381,6 +443,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -393,6 +457,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -405,6 +471,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -417,6 +485,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -429,6 +499,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -441,6 +513,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -453,6 +527,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -465,6 +541,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -477,6 +555,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -489,6 +569,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -501,6 +583,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -513,6 +597,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -525,6 +611,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -537,6 +625,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -549,6 +639,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -561,6 +653,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -573,6 +667,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -585,6 +681,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -597,6 +695,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -609,6 +709,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -621,6 +723,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -633,6 +737,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -645,6 +751,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -657,6 +765,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -669,6 +779,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -681,6 +793,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -693,6 +807,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -705,6 +821,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -717,6 +835,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -729,6 +849,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -741,6 +863,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -753,6 +877,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -765,6 +891,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -777,6 +905,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -789,6 +919,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -801,6 +933,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -813,6 +947,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -825,6 +961,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -837,6 +975,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -849,6 +989,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -861,6 +1003,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -873,6 +1017,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -885,6 +1031,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -897,6 +1045,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -909,6 +1059,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -921,6 +1073,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -933,6 +1087,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -945,6 +1101,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -957,6 +1115,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -969,6 +1129,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -981,6 +1143,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -993,6 +1157,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1005,6 +1171,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1017,6 +1185,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1029,6 +1199,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1041,6 +1213,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1053,6 +1227,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1065,6 +1241,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1077,6 +1255,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1089,6 +1269,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1101,6 +1283,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1113,6 +1297,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1125,6 +1311,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1137,6 +1325,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1149,6 +1339,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1161,6 +1353,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1173,6 +1367,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "Toccatas & Fugues by Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "Toccatas & Fugues by Bach (1997)",
   "year": 1997,
   "available": true
  },
@@ -1185,6 +1381,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1197,6 +1395,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1209,6 +1409,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1221,6 +1423,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Joan Lippincott",
   "album": "The Leipzig Chorales of J. S. Bach",
   "label": "Gothic",
+  "organist": "Joan Lippincott",
+  "occasion": "The Leipzig Chorales of J. S. Bach (2010)",
   "year": 2010,
   "available": true
  },
@@ -1233,6 +1437,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "The Art of Fugue, BWV 1080, vols. 1–2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "The Art of Fugue, BWV 1080, vols. 1–2 (1993)",
   "year": 1993,
   "available": true
  },
@@ -1245,6 +1451,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1257,6 +1465,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1269,6 +1479,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 1",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 1 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1281,6 +1493,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Wolfgang Rübsam",
   "album": "Das Orgelbüchlein, Vol. 2",
   "label": "Naxos",
+  "organist": "Wolfgang Rübsam",
+  "occasion": "Das Orgelbüchlein, Vol. 2 (1994)",
   "year": 1994,
   "available": true
  },
@@ -1293,6 +1507,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1305,6 +1521,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1317,6 +1535,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1329,6 +1549,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1341,6 +1563,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1353,6 +1577,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1365,6 +1591,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1377,6 +1605,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1389,6 +1619,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1401,6 +1633,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1413,6 +1647,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1425,6 +1661,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1437,6 +1675,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1449,6 +1689,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1461,6 +1703,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1473,6 +1717,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1485,6 +1731,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Brahms: Complete Organ Works",
   "label": "Naxos",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Brahms: Complete Organ Works (1994)",
   "year": 1994,
   "available": true
  },
@@ -1497,6 +1745,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1509,6 +1759,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1521,6 +1773,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1533,6 +1787,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1545,6 +1801,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1557,6 +1815,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1569,6 +1829,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1581,6 +1843,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1593,6 +1857,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1605,6 +1871,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -1617,6 +1885,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -1629,6 +1899,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1641,6 +1913,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1653,6 +1927,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1665,6 +1941,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1677,6 +1955,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1689,6 +1969,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "Mendelssohn, Brahms, and Seventeenth-Century Spain",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "Mendelssohn, Brahms, and Seventeenth-Century Spain (1982)",
   "year": 1982,
   "available": true
  },
@@ -1701,6 +1983,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1713,6 +1997,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1725,6 +2011,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -1737,6 +2025,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1749,6 +2039,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1761,6 +2053,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1773,6 +2067,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Robert Collings Parkins",
   "album": "German Romantic Organ Music",
   "label": "Gothic",
+  "organist": "Robert Collings Parkins",
+  "occasion": "German Romantic Organ Music (1998)",
   "year": 1998,
   "available": true
  },
@@ -1785,6 +2081,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Chad Fothergill",
   "album": "Flentrop Recording Session, May 2026",
   "label": "",
+  "organist": "Chad Fothergill",
+  "occasion": "Flentrop Recording Session, May 2026",
   "year": 2026,
   "available": true
  },
@@ -1797,6 +2095,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Duke University Chapel Choir, Rodney Wynkoop, Orchestra Pro Cantores, Patricia D. Philipps, Robert Collings Parkins, David Arcus, Timothy J. Dickey",
   "album": "Rutter: Requiem; Vierne: Messe solennelle",
   "label": "Arsis",
+  "organist": "Robert Collings Parkins & David Arcus",
+  "occasion": "Rutter: Requiem; Vierne: Messe solennelle (2003)",
   "year": 2003,
   "available": true
  },
@@ -1809,6 +2109,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "David Arcus",
   "album": "Organs of Duke Chapel",
   "label": "Gothic",
+  "organist": "David Arcus",
+  "occasion": "Organs of Duke Chapel (1997)",
   "year": 1997,
   "available": true
  },
@@ -1821,6 +2123,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1833,6 +2137,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1845,6 +2151,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1857,6 +2165,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1869,6 +2179,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1881,6 +2193,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1893,6 +2207,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1905,6 +2221,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1917,6 +2235,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1929,6 +2249,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1941,6 +2263,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1953,6 +2277,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass, Duke University Chapel Choir, J. Benjamin Smith, Jr., Robert T. Young, John O. Blackburn, James T. Cleland, Terry Sanford",
   "album": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "label": "Duke University",
+  "organist": "",
+  "occasion": "Service of Dedication, Flentrop Organ (December 12, 1976)",
   "year": 1976,
   "available": true
  },
@@ -1965,6 +2291,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -1977,6 +2305,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -1989,6 +2319,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2001,6 +2333,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2013,6 +2347,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2025,6 +2361,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2037,6 +2375,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2049,6 +2389,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2061,6 +2403,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2073,6 +2417,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  },
@@ -2085,6 +2431,8 @@ window.DUKEBOX_TRACKS = [
   "artist": "Fenner Douglass",
   "album": "Fenner Douglass: Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "label": "Duke University",
+  "organist": "Fenner Douglass",
+  "occasion": "Inaugural Recital, First Performance (December 12, 1976, 3:30 PM)",
   "year": 1976,
   "available": true
  }

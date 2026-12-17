@@ -18,6 +18,32 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(os.path.dirname(APP), "Audio Files")
 OUT = os.path.join(APP, "audio")
 LETTERS = "ABCDEFGHJKLMNPQRSTUV"  # classic jukebox: no I or O
+# Airtable lists everyone on a recording (choirs, conductors, speakers) as its artists. These are the
+# organists among them, shown as "Organist" on the jukebox. Add new organists here.
+ORGANISTS = ["Fenner Douglass", "Robert Collings Parkins", "David Arcus", "Wolfgang Rübsam",
+             "Joan Lippincott", "Chad Fothergill"]
+
+
+# Names in Airtable's composer field that aren't music: the organ builder's honorary degree, for one.
+NOT_MUSIC = ["Dirk Andries Flentrop"]
+
+
+def organist(r):
+    people = [tidy(a) for a in re.split(r",\s*(?!Jr\.)", r["artist"] or "")]
+    if (tidy(r["composer"]) in people and tidy(r["composer"]) not in ORGANISTS) or tidy(r["composer"]) in NOT_MUSIC:
+        return ""  # a spoken part of a service (an address, a prayer): no organ playing
+    found = [p for p in people if p in ORGANISTS]
+    return " & ".join(found) if found else tidy(r["artist"])
+
+
+def occasion(r):
+    """The event or record a recording comes from, without the organist's name in front."""
+    a = tidy(r["album"])
+    for o in ORGANISTS:
+        a = re.sub("^" + re.escape(o) + r":\s*", "", a)
+    if r["year"] and str(r["year"]) not in a:
+        a += f" ({r['year']})"
+    return a
 
 
 def tidy(s):
@@ -68,6 +94,8 @@ def main():
             "artist": tidy(r["artist"]),
             "album": tidy(r["album"]),
             "label": tidy(r["label"]),
+            "organist": organist(r),
+            "occasion": occasion(r),
             "year": r["year"],
             "available": os.path.exists(os.path.join(OUT, r["id"] + ".m4a")),
         })
